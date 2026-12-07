@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visigothic Prosopography — Register</title>
+<meta name="description" content="A register of persons attested in the sources of early medieval Iberia, c. 400–800.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --stone:#E4DECF; --stone-panel:#EDE8DC; --white-panel:#F7F4EC;
+    --ink:#262420; --ink-soft:#5C574C;
+    --verdigris:#5C7A6E; --verdigris-deep:#455F55;
+    --bronze:#9C7A4A; --rule:#B8AF98; --rule-soft:#D3CDBA;
+    --sienna:#A8562E; --sage-dot:#5C8A5C; --grey-dot:#9A9384;
+  }
+  *{box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;} }
+  body{margin:0; background:var(--stone); color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif; -webkit-font-smoothing:antialiased;}
+  a{color:var(--verdigris-deep);}
+  button,input,select{font:inherit; color:inherit;}
+
+  header.site{padding:2.6rem 2.5rem 1.6rem; border-bottom:1px solid var(--rule);}
+  .eyebrow-row{display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; flex-wrap:wrap;}
+  h1{font-family:'Fraunces',serif; font-weight:500; font-size:clamp(2rem,4vw,2.9rem); margin:0; letter-spacing:-.01em;}
+  .subtitle{font-family:'Source Serif 4',serif; font-style:italic; color:var(--ink-soft); margin:.4rem 0 0; font-size:1.05rem;}
+  .count-badge{font-family:'IBM Plex Mono',monospace; font-size:.85rem; color:var(--bronze);
+    border:1px solid var(--rule); padding:.35rem .7rem; border-radius:2px; background:var(--white-panel);}
+
+  .layout{display:grid; grid-template-columns:290px 1fr; min-height:70vh;}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr;} .filters{border-right:none; border-bottom:1px solid var(--rule);} }
+
+  .filters{padding:1.6rem 1.5rem; border-right:1px solid var(--rule); background:var(--stone-panel);}
+  .filter-group{margin-bottom:1.6rem;}
+  .filter-label{display:flex; justify-content:space-between; align-items:center;
+    font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:.55rem;}
+  .clear{background:none; border:none; color:var(--verdigris-deep); cursor:pointer; font-size:.72rem;
+    letter-spacing:.08em; text-transform:uppercase; padding:0;}
+  input[type=search],input[type=text]{width:100%; padding:.55rem .7rem; border:1px solid var(--rule);
+    background:var(--white-panel); border-radius:2px;}
+  input[type=search]:focus,input[type=text]:focus,select:focus,button:focus-visible{outline:2px solid var(--verdigris); outline-offset:1px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:.4rem;}
+  .chip{border:1px solid var(--rule); background:var(--white-panel); padding:.3rem .6rem; border-radius:999px;
+    cursor:pointer; font-size:.82rem;}
+  .chip .n{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:.72rem; margin-left:.25rem;}
+  .chip[aria-pressed=true]{background:var(--verdigris); border-color:var(--verdigris); color:#fff;}
+  .chip[aria-pressed=true] .n{color:#E4EEE9;}
+  input[type=range]{width:100%; accent-color:var(--verdigris);}
+  .range-labels{display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:.8rem; color:var(--bronze);}
+  .check{display:flex; gap:.45rem; align-items:center; font-size:.82rem; color:var(--ink-soft); margin-top:.5rem;}
+  .place-list{max-height:260px; overflow-y:auto; border:1px solid var(--rule-soft); background:var(--white-panel);}
+  .place-item{display:flex; justify-content:space-between; width:100%; text-align:left; background:none; border:none;
+    border-bottom:1px solid var(--rule-soft); padding:.35rem .6rem; cursor:pointer; font-size:.84rem;}
+  .place-item:hover{background:var(--stone-panel);}
+  .place-item[aria-pressed=true]{background:var(--verdigris); color:#fff;}
+  .place-item .n{font-family:'IBM Plex Mono',monospace; font-size:.74rem; opacity:.75;}
+  .legend{display:flex; flex-direction:column; gap:.4rem; font-size:.8rem; color:var(--ink-soft);
+    padding-top:1rem; border-top:1px solid var(--rule-soft);}
+  .legend span{display:inline-flex; align-items:center; gap:.35rem;}
+
+  .status-dot{display:inline-block; width:.55rem; height:.55rem; border-radius:50%; flex:none;}
+  .status-dot.high{background:var(--sage-dot);} .status-dot.low{background:#C89B3C;} .status-dot.none{background:var(--grey-dot);}
+
+  .results{padding:1.4rem 2.5rem 3rem;}
+  @media (max-width:860px){ .results{padding:1.2rem 1.2rem 3rem;} header.site{padding:2rem 1.2rem 1.2rem;} }
+  .results-meta{display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;
+    font-size:.85rem; color:var(--ink-soft); padding-bottom:.8rem; border-bottom:1px solid var(--rule);}
+  select.sort{margin-left:.4rem; padding:.3rem .4rem; border:1px solid var(--rule); background:var(--white-panel); border-radius:2px;}
+  ol.register{list-style:none; margin:0; padding:0;}
+  .entry{border-bottom:1px solid var(--rule-soft);}
+  .entry-head{display:grid; grid-template-columns:4.2rem 1fr auto; gap:1rem; align-items:baseline;
+    padding:.85rem .3rem; cursor:pointer;}
+  .entry-head:hover{background:var(--stone-panel);}
+  .catno{font-family:'IBM Plex Mono',monospace; font-size:.78rem; color:var(--bronze);}
+  .ename{font-family:'Fraunces',serif; font-weight:500; font-size:1.18rem;}
+  .oneliner{font-family:'Source Serif 4',serif; color:var(--ink-soft); margin-top:.15rem;}
+  .meta{text-align:right; font-size:.82rem; color:var(--ink-soft); white-space:nowrap;}
+  .meta .yr{font-family:'IBM Plex Mono',monospace; color:var(--bronze);}
+  @media (max-width:600px){ .entry-head{grid-template-columns:3rem 1fr;} .meta{grid-column:2; text-align:left;} }
+  .entry-detail{display:none; padding:.2rem .3rem 1.3rem 5.5rem;}
+  @media (max-width:600px){ .entry-detail{padding-left:.3rem;} }
+  .entry-detail.open{display:block;}
+  .entry-detail p{font-family:'Source Serif 4',serif; font-size:1.02rem; line-height:1.6; margin:.3rem 0 .9rem; max-width:70ch;}
+  dl.facts{display:grid; grid-template-columns:9rem 1fr; gap:.35rem 1rem; margin:0; font-size:.88rem;}
+  dl.facts dt{color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; font-size:.7rem; font-weight:600; padding-top:.15rem;}
+  dl.facts dd{margin:0; display:flex; align-items:center; gap:.45rem; flex-wrap:wrap;}
+  .sigla{font-family:'IBM Plex Mono',monospace; font-size:.82rem; background:var(--white-panel);
+    border:1px solid var(--rule-soft); padding:.05rem .4rem; border-radius:2px;}
+  .evidence{font-size:.78rem; color:var(--ink-soft); font-style:italic;}
+  .review{color:var(--sienna); font-size:.8rem;}
+  .empty,.notice{padding:2rem .3rem; font-family:'Source Serif 4',serif; color:var(--ink-soft);}
+  .notice code{font-family:'IBM Plex Mono',monospace; font-size:.85rem;}
+
+  footer.site{border-top:1px solid var(--rule); padding:1.6rem 2.5rem 2.4rem; font-size:.84rem; color:var(--ink-soft); line-height:1.6;}
+  footer.site .mono{font-family:'IBM Plex Mono',monospace;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="eyebrow-row">
+    <div>
+      <h1>Visigothic Prosopography</h1>
+      <p class="subtitle">A register of persons attested in the sources of early medieval Iberia, c. 400–800</p>
+    </div>
+    <div class="count-badge" id="countBadge">— entries</div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="filters" aria-label="Filters">
+    <div class="filter-group">
+      <label class="filter-label" for="qSearch">search</label>
+      <input type="search" id="qSearch" placeholder="Name, description, reference…" autocomplete="off">
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">gender</div>
+      <div class="chip-row" id="genderChips"></div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">religion</div>
+      <div class="chip-row" id="religionChips"></div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">
+        <span>time period</span>
+        <button class="clear" id="clearPeriod" type="button">reset</button>
+      </div>
+      <input type="range" id="yearMin" min="300" max="800" value="300" step="5" aria-label="Earliest year">
+      <input type="range" id="yearMax" min="300" max="800" value="800" step="5" aria-label="Latest year">
+      <div class="range-labels"><span id="yearMinLabel">300</span><span id="yearMaxLabel">800</span></div>
+      <label class="check"><input type="checkbox" id="includeUndated" checked> include undated entries</label>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">
+        <span>place</span>
+        <button class="clear" id="clearPlace" type="button">reset</button>
+      </div>
+      <input type="text" id="placeSearch" placeholder="Filter place list…" autocomplete="off" style="margin-bottom:.5rem;" aria-label="Filter place list">
+      <div class="place-list" id="placeList"></div>
+    </div>
+
+    <div class="legend">
+      <span><span class="status-dot high"></span>stated in source</span>
+      <span><span class="status-dot low"></span>inferred / guess</span>
+      <span><span class="status-dot none"></span>no evidence</span>
+    </div>
+  </aside>
+
+  <main class="results">
+    <div class="results-meta">
+      <span id="resultsCount" aria-live="polite">loading…</span>
+      <label>sort
+        <select class="sort" id="sortSelect">
+          <option value="name">name, a–z</option>
+          <option value="year">earliest year</option>
+          <option value="id">catalog number</option>
+        </select>
+      </label>
+    </div>
+    <ol class="register" id="register"></ol>
+  </main>
+</div>
+
+<footer class="site">
+  <div>Data: <a href="data.json" class="mono">data.json</a> — <span id="footCount">—</span> entries. Dates, gender and religion fields marked as inferred are editorial guesses derived from the source text and are flagged for review; religion is recorded only where the source states it.</div>
+  <div>Cite a fixed version of this register by its tagged release and commit hash in the repository.</div>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const GENDER_LABEL = { M:'male', F:'female', '':'unknown' };
+
+  let DATA = [];
+  const state = { q:'', genders:new Set(), religions:new Set(), place:null, placeFilter:'',
+                  yMin:300, yMax:800, undated:true, sort:'name' };
+
+  fetch('data.json')
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(doc => { DATA = doc.entries; init(); })
+    .catch(() => {
+      $('resultsCount').textContent = 'data could not be loaded';
+      $('register').innerHTML = `<li class="notice">The register data (<code>data.json</code>) could not be loaded.
+        Browsers block this when the page is opened directly from disk. View it on the website, or run
+        <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>.</li>`;
+    });
+
+  function counts(key){
+    const m = new Map();
+    for(const e of DATA){ const k = e[key] ?? ''; m.set(k, (m.get(k)||0)+1); }
+    return [...m.entries()].sort((a,b) => b[1]-a[1]);
+  }
+
+  function chips(el, key, set, labelFn){
+    el.innerHTML = counts(key).map(([k,n]) =>
+      `<button type="button" class="chip" aria-pressed="false" data-k="${esc(k)}">${esc(labelFn(k))}<span class="n">${n}</span></button>`).join('');
+    el.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.chip'); if(!b) return;
+      const k = b.dataset.k;
+      set.has(k) ? set.delete(k) : set.add(k);
+      b.setAttribute('aria-pressed', String(set.has(k)));
+      render();
+    });
+  }
+
+  function renderPlaces(){
+    const f = state.placeFilter.toLowerCase();
+    $('placeList').innerHTML = counts('place').filter(([k]) => k && k.toLowerCase().includes(f)).map(([k,n]) =>
+      `<button type="button" class="place-item" aria-pressed="${state.place===k}" data-k="${esc(k)}"><span>${esc(k)}</span><span class="n">${n}</span></button>`).join('')
+      || '<div class="place-item">no match</div>';
+  }
+
+  function init(){
+    $('countBadge').textContent = `${DATA.length.toLocaleString()} entries`;
+    $('footCount').textContent = DATA.length.toLocaleString();
+    chips($('genderChips'), 'gender_guess', state.genders, k => GENDER_LABEL[k] || k);
+    chips($('religionChips'), 'religion_guess', state.religions, k => k || 'not stated');
+    renderPlaces();
+
+    $('qSearch').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+    $('sortSelect').addEventListener('change', e => { state.sort = e.target.value; render(); });
+    $('includeUndated').addEventListener('change', e => { state.undated = e.target.checked; render(); });
+    $('placeSearch').addEventListener('input', e => { state.placeFilter = e.target.value; renderPlaces(); });
+    $('placeList').addEventListener('click', ev => {
+      const b = ev.target.closest('.place-item[data-k]'); if(!b) return;
+      state.place = state.place === b.dataset.k ? null : b.dataset.k;
+      renderPlaces(); render();
+    });
+    $('clearPlace').addEventListener('click', () => { state.place = null; state.placeFilter=''; $('placeSearch').value=''; renderPlaces(); render(); });
+    const syncYears = (src) => {
+      let a = +$('yearMin').value, b = +$('yearMax').value;
+      if(a > b){ if(src==='min') b = a; else a = b; $('yearMin').value=a; $('yearMax').value=b; }
+      state.yMin=a; state.yMax=b; $('yearMinLabel').textContent=a; $('yearMaxLabel').textContent=b; render();
+    };
+    $('yearMin').addEventListener('input', () => syncYears('min'));
+    $('yearMax').addEventListener('input', () => syncYears('max'));
+    $('clearPeriod').addEventListener('click', () => { $('yearMin').value=300; $('yearMax').value=800; syncYears(); });
+    $('register').addEventListener('click', ev => { const h = ev.target.closest('.entry-head'); if(h) toggle(h); });
+    $('register').addEventListener('keydown', ev => {
+      const h = ev.target.closest('.entry-head');
+      if(h && (ev.key==='Enter' || ev.key===' ')){ ev.preventDefault(); toggle(h); }
+    });
+    render();
+  }
+
+  function matches(e){
+    if(state.genders.size && !state.genders.has(e.gender_guess ?? '')) return false;
+    if(state.religions.size && !state.religions.has(e.religion_guess ?? '')) return false;
+    if(state.place && e.place !== state.place) return false;
+    const full = state.yMin === 300 && state.yMax === 800;
+    if(e.start_year == null && e.end_year == null){ if(!state.undated && !full) return false; }
+    else if(!full){
+      const s = e.start_year ?? e.end_year, t = e.end_year ?? e.start_year;
+      if(t < state.yMin || s > state.yMax) return false;
+    }
+    if(state.q){
+      const hay = [e.name,e.description,e.other_comments,e.place,e.date,e.ref1,e.ref2,e.ref3,e.ref4].join(' ').toLowerCase();
+      if(!hay.includes(state.q)) return false;
+    }
+    return true;
+  }
+
+  const dot = (c) => `<span class="status-dot ${c==='high'||c==='low'?c:'none'}" title="${c==='high'?'stated in source':c==='low'?'inferred / guess':'no evidence'}"></span>`;
+
+  function entryHTML(e){
+    const yr = e.start_year == null ? '' : (e.start_year === e.end_year || e.end_year == null ? e.start_year : `${e.start_year}–${e.end_year}`);
+    const refs = [e.ref1,e.ref2,e.ref3,e.ref4].filter(Boolean).map(r => `<span class="sigla">${esc(r)}</span>`).join('');
+    const ev = (s) => s ? `<span class="evidence">“${esc(s)}”</span>` : '';
+    return `<li class="entry">
+      <div class="entry-head" role="button" tabindex="0" aria-expanded="false">
+        <span class="catno">№ ${String(e.id).padStart(4,'0')}</span>
+        <div><div class="ename">${esc(e.name)}</div>${e.description ? `<div class="oneliner">${esc(e.description)}</div>` : ''}</div>
+        <div class="meta">${[e.place ? esc(e.place) : '', yr !== '' ? `<span class="yr">${yr}</span>` : ''].filter(Boolean).join(' · ')}</div>
+      </div>
+      <div class="entry-detail">
+        ${e.other_comments ? `<p>${esc(e.other_comments)}</p>` : ''}
+        <dl class="facts">
+          <dt>date</dt><dd>${dot(e.date_confidence)}${esc(e.date || '—')}${e.date_parse_note ? ` <span class="evidence">${esc(e.date_parse_note)}</span>` : ''}</dd>
+          <dt>place</dt><dd>${esc(e.place || '—')}</dd>
+          <dt>gender</dt><dd>${dot(e.gender_confidence)}${esc(GENDER_LABEL[e.gender_guess ?? ''] || e.gender_guess)} ${ev(e.gender_evidence)}</dd>
+          <dt>religion</dt><dd>${dot(e.religion_confidence)}${esc(e.religion_guess || 'not stated')} ${ev(e.religion_evidence)}</dd>
+          <dt>references</dt><dd>${refs || '—'}</dd>
+          <dt>entry by</dt><dd>${e.auth ? `<span class="sigla">${esc(e.auth)}</span>` : '—'}</dd>
+          ${e.review_notes ? `<dt>${e.needs_review ? 'review' : 'data gaps'}</dt><dd${e.needs_review ? ' class="review"' : ''}>${esc(e.review_notes)}</dd>` : ''}
+        </dl>
+      </div>
+    </li>`;
+  }
+
+  function render(){
+    const rows = DATA.filter(matches);
+    const by = state.sort;
+    rows.sort((a,b) => {
+      if(by === 'id') return a.id - b.id;
+      if(by === 'year'){
+        const ya = a.start_year ?? 9999, yb = b.start_year ?? 9999;
+        if(ya !== yb) return ya - yb;
+      }
+      return (a.name||'').localeCompare(b.name||'', 'en', {sensitivity:'base'});
+    });
+    $('resultsCount').textContent = `showing ${rows.length.toLocaleString()} of ${DATA.length.toLocaleString()}`;
+    $('register').innerHTML = rows.length ? rows.map(entryHTML).join('') : '<li class="empty">No entries match these filters.</li>';
+  }
+
+  function toggle(head){
+    const d = head.nextElementSibling, open = !d.classList.contains('open');
+    d.classList.toggle('open', open); head.setAttribute('aria-expanded', String(open));
+  }
+})();
+</script>
+</body>
+</html>
