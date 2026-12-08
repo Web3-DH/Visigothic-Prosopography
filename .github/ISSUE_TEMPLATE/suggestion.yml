@@ -8,6 +8,7 @@ body:
       value: |
         The easiest way to fill this in is the **Contribute** page on the prosopography's website, which prepares the text for you.
         Suggestions are public. Please cite your sources so the editors can check them.
+        To keep out spam, suggestions are accepted from GitHub accounts at least 30 days old. Issues from newer accounts are closed automatically.
   - type: textarea
     id: suggestion
     attributes:
