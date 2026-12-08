@@ -3,9 +3,9 @@
 A register of persons attested in the sources of early medieval Iberia, c. 400–800.
 
 **Current Editors and maintainers**:
-Javier Martínez Jiménez
-Michael J. Kelly
-Jassica Haynes
+Javier Martínez Jiménez,
+Michael J. Kelly, and
+Jessica Haynes
 
 ## Contents
 
