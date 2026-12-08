@@ -7,13 +7,13 @@ A register of persons attested in the sources of early medieval Iberia, c. 400�
 | Path | What it is |
 |---|---|
 | `index.html` | The searchable register (served by GitHub Pages) |
-| `data.json` | The dataset: 1,403 entries, one block per entry |
+| `data.json` | The dataset: 1,419 entries, one block per entry |
 | `fonts/` | Self-hosted typefaces (SIL Open Font License 1.1; licenses in `fonts/licenses/`) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is |
 
 ## Data fields
 
-`data.json` holds the source columns (`name`, `date`, `place`, `ref1`–`ref4`, `description`, `other_comments`, `auth`) plus normalized fields:
+`data.json` is generated from the master workbook (List tab). It holds the permanent `id`, the source columns (`name`, `date`, `place`, `ref1`–`ref4`, `description`, `other_comments`, `auth`) plus normalized fields:
 
 - `start_year`, `end_year`, `date_confidence`, `date_parse_note`: integer year range parsed from `date`
 - `gender_guess`, `gender_confidence`, `gender_evidence`: `high` = explicit textual cue; `low` = name-ending heuristic
