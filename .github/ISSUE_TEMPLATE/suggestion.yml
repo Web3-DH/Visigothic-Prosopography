@@ -1,0 +1,24 @@
+name: Suggestion for the prosopography
+description: Correct an entry, propose a missing person, point to a source, or comment.
+title: "Suggestion: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The easiest way to fill this in is the **Contribute** page on the prosopography's website, which prepares the text for you.
+        Suggestions are public. Please cite your sources so the editors can check them.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+      description: What should change or be added, and the sources for it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I understand this suggestion is public and may be recorded permanently, including onchain.
+          required: true
