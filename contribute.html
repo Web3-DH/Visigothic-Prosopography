@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visigothic Prosopography — Contribute</title>
+<meta name="description" content="Suggest corrections, missing persons and sources for the Visigothic Prosopography.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --stone:#E4DECF; --stone-panel:#EDE8DC; --white-panel:#F7F4EC;
+    --ink:#262420; --ink-soft:#5C574C;
+    --verdigris:#5C7A6E; --verdigris-deep:#455F55;
+    --bronze:#9C7A4A; --rule:#B8AF98; --rule-soft:#D3CDBA;
+    --sienna:#A8562E;
+  }
+  *{box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important;} }
+  body{margin:0; background:var(--stone); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; -webkit-font-smoothing:antialiased;}
+  a{color:var(--verdigris-deep);}
+  button,input,select,textarea{font:inherit; color:inherit;}
+  :focus-visible{outline:2px solid var(--verdigris); outline-offset:1px;}
+
+  header.site{padding:2.6rem 2.5rem 1.6rem; border-bottom:1px solid var(--rule);}
+  .eyebrow-row{display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; flex-wrap:wrap;}
+  h1{font-family:'Fraunces',serif; font-weight:500; font-size:clamp(2rem,4vw,2.9rem); margin:0; letter-spacing:-.01em;}
+  .subtitle{font-family:'Source Serif 4',serif; font-style:italic; color:var(--ink-soft); margin:.4rem 0 0; font-size:1.05rem;}
+  .head-right{display:flex; flex-direction:column; align-items:flex-end; gap:.9rem;}
+  nav.tabs{display:flex; gap:1.4rem;}
+  nav.tabs a{font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--ink-soft);
+    text-decoration:none; padding-bottom:.3rem; border-bottom:2px solid transparent;}
+  nav.tabs a:hover{color:var(--ink);}
+  nav.tabs a[aria-current=page]{color:var(--verdigris-deep); border-bottom-color:var(--verdigris);}
+  @media (max-width:600px){ .head-right{align-items:flex-start;} header.site{padding:2rem 1.2rem 1.2rem;} }
+
+  main{max-width:860px; margin:0 auto; padding:2rem 2.5rem 4rem;}
+  @media (max-width:600px){ main{padding:1.5rem 1.2rem 3rem;} }
+  .intro{font-family:'Source Serif 4',serif; font-size:1.08rem; line-height:1.6; max-width:68ch;}
+  .intro p{margin:.2rem 0 .9rem;}
+  .note{font-size:.86rem; color:var(--ink-soft); line-height:1.55;}
+
+  h2{font-family:'Fraunces',serif; font-weight:500; font-size:1.45rem; margin:2.4rem 0 .3rem;}
+  h2 .step{font-family:'IBM Plex Mono',monospace; font-size:.8rem; color:var(--bronze); margin-right:.6rem; vertical-align:.2rem;}
+  h3{font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin:1.6rem 0 .5rem;}
+
+  fieldset{border:none; padding:0; margin:0;}
+  .types{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:.6rem; margin:.8rem 0 1.4rem;}
+  .types label{display:flex; gap:.55rem; align-items:flex-start; border:1px solid var(--rule); background:var(--white-panel);
+    padding:.7rem .8rem; border-radius:2px; cursor:pointer; font-size:.9rem; line-height:1.35;}
+  .types label:has(input:checked){border-color:var(--verdigris); box-shadow:inset 0 0 0 1px var(--verdigris);}
+  .types input{accent-color:var(--verdigris); margin-top:.2rem;}
+  .types small{display:block; color:var(--ink-soft); font-size:.78rem;}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:.9rem 1.1rem;}
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
+  .full{grid-column:1/-1;}
+  .field label{display:block; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600; color:var(--ink-soft); margin-bottom:.35rem;}
+  .field .opt{text-transform:none; letter-spacing:0; font-weight:400;}
+  input[type=text],input[type=number],textarea{width:100%; padding:.55rem .7rem; border:1px solid var(--rule); background:var(--white-panel); border-radius:2px;}
+  textarea{min-height:7.5rem; resize:vertical; font-family:'Source Serif 4',serif; font-size:1rem; line-height:1.5;}
+  .hidden{display:none!important;}
+
+  .current{border:1px solid var(--rule-soft); background:var(--white-panel); padding:.8rem 1rem; margin-top:.6rem; font-size:.88rem; line-height:1.5;}
+  .current .nm{font-family:'Fraunces',serif; font-size:1.1rem;}
+  .current .mono{font-family:'IBM Plex Mono',monospace; color:var(--bronze); font-size:.8rem;}
+
+  pre.preview{white-space:pre-wrap; background:var(--white-panel); border:1px solid var(--rule); padding:1rem 1.1rem;
+    font-family:'IBM Plex Mono',monospace; font-size:.82rem; line-height:1.55; margin:.6rem 0 0;}
+  .warn{border-left:3px solid var(--sienna); padding:.5rem .9rem; background:#F1E6DC; font-size:.86rem; line-height:1.5; margin:1rem 0;}
+
+  .routes{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem;}
+  @media (max-width:700px){ .routes{grid-template-columns:1fr;} }
+  .route{border:1px solid var(--rule); background:var(--white-panel); padding:1.1rem 1.2rem; border-radius:2px;}
+  .route h4{font-family:'Fraunces',serif; font-weight:500; font-size:1.15rem; margin:0 0 .4rem;}
+  .route p{font-size:.88rem; line-height:1.5; margin:.3rem 0 .8rem; color:var(--ink-soft);}
+  .btn{display:inline-block; background:var(--verdigris); color:#fff; border:1px solid var(--verdigris); padding:.55rem 1rem;
+    border-radius:2px; cursor:pointer; text-decoration:none; font-weight:500; font-size:.9rem;}
+  .btn:hover{background:var(--verdigris-deep);}
+  .btn.secondary{background:transparent; color:var(--verdigris-deep);}
+  .btn.secondary:hover{background:var(--stone-panel);}
+  .btn[aria-disabled=true]{opacity:.45; pointer-events:none;}
+  .check{display:flex; gap:.5rem; align-items:flex-start; font-size:.85rem; color:var(--ink-soft); margin:.2rem 0 .9rem; line-height:1.4;}
+  .check input{accent-color:var(--verdigris); margin-top:.2rem;}
+
+  #btc{margin-top:1.4rem; border:1px solid var(--rule); background:var(--white-panel); padding:1.2rem 1.3rem; border-radius:2px;}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; margin:.4rem 0 1rem;}
+  .stat{border:1px solid var(--rule-soft); padding:.55rem .7rem; background:var(--stone-panel);}
+  .stat b{display:block; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;}
+  .stat span{font-family:'IBM Plex Mono',monospace; font-size:.92rem; color:var(--ink);}
+  .hexbox{position:relative; margin:.4rem 0 1rem;}
+  .hexbox textarea{font-family:'IBM Plex Mono',monospace; font-size:.75rem; min-height:5.5rem; word-break:break-all; background:var(--stone-panel);}
+  .copy{position:absolute; top:.4rem; right:.4rem; font-size:.75rem; padding:.2rem .55rem; background:var(--white-panel); border:1px solid var(--rule); border-radius:2px; cursor:pointer;}
+  code{font-family:'IBM Plex Mono',monospace; font-size:.85em;}
+  .inline-row{display:flex; gap:.6rem; align-items:center; flex-wrap:wrap;}
+  .inline-row input{max-width:7rem;}
+  .msg{font-size:.85rem; margin-top:.5rem; min-height:1.2em;}
+  .msg.err{color:var(--sienna);}
+
+  footer.site{border-top:1px solid var(--rule); padding:1.6rem 2.5rem 2.4rem; font-size:.84rem; color:var(--ink-soft); line-height:1.6;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="eyebrow-row">
+    <div>
+      <h1>Visigothic Prosopography</h1>
+      <p class="subtitle">Persons attested in the sources of early medieval Iberia, c. 400–800</p>
+    </div>
+    <div class="head-right">
+      <nav class="tabs" aria-label="Site">
+        <a href="./">Prosopography</a>
+        <a href="contribute.html" aria-current="page">Contribute</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <p>The prosopography grows through corrections and additions from readers. Use this page to suggest a correction to an entry, propose a person who is missing, point us to a source, or leave a general comment. The editors review every suggestion against the sources before anything changes in the prosopography.</p>
+    <p class="note">Suggestions are public. You can send one as a GitHub issue, which needs a free GitHub account, or publish it in a Bitcoin transaction. Either way, don't include anything you wouldn't want to be public permanently.</p>
+  </div>
+
+  <form id="form" autocomplete="off" novalidate>
+    <h2><span class="step">1</span>What would you like to suggest?</h2>
+    <fieldset class="types" id="types">
+      <legend class="hidden">Kind of suggestion</legend>
+      <label><input type="radio" name="kind" value="correction" checked><span>Correction to an entry<small>Something in an existing entry is wrong or incomplete</small></span></label>
+      <label><input type="radio" name="kind" value="new"><span>Missing person<small>Someone attested in the sources who isn't in the prosopography</small></span></label>
+      <label><input type="radio" name="kind" value="source"><span>Source or reference<small>An edition, inscription, charter or study we should use</small></span></label>
+      <label><input type="radio" name="kind" value="comment"><span>General comment<small>Anything else about the prosopography</small></span></label>
+    </fieldset>
+
+    <div class="grid">
+      <div class="field full" data-for="correction">
+        <label for="entryId">Entry number</label>
+        <input type="text" id="entryId" inputmode="numeric" placeholder="e.g. 412 (shown as № 0412 in the list)">
+        <div class="current hidden" id="current"></div>
+      </div>
+
+      <div class="field" data-for="new"><label for="pName">Name</label><input type="text" id="pName" placeholder="As attested"></div>
+      <div class="field" data-for="new"><label for="pDate">Date <span class="opt">(optional)</span></label><input type="text" id="pDate" placeholder="e.g. 653, 7th c., …683…"></div>
+      <div class="field" data-for="new"><label for="pPlace">Place <span class="opt">(optional)</span></label><input type="text" id="pPlace"></div>
+      <div class="field" data-for="new"><label for="pRole">Role or office <span class="opt">(optional)</span></label><input type="text" id="pRole" placeholder="e.g. bishop of Mérida, comes"></div>
+
+      <div class="field full">
+        <label for="details" id="detailsLabel">Details</label>
+        <textarea id="details" placeholder=""></textarea>
+      </div>
+      <div class="field full">
+        <label for="sources">Sources and references <span class="opt">(editions, page or line numbers, inscriptions)</span></label>
+        <textarea id="sources" style="min-height:4.5rem" placeholder="e.g. PLRE II 412; ICERV 287; Conc. Tol. XIII (683), subscriptions"></textarea>
+      </div>
+      <div class="field full">
+        <label for="contrib">Your name <span class="opt">(optional, as you'd like to be credited; it will be public)</span></label>
+        <input type="text" id="contrib">
+      </div>
+    </div>
+  </form>
+
+  <h2><span class="step">2</span>Check your suggestion</h2>
+  <p class="note">This is exactly what will be sent.</p>
+  <pre class="preview" id="preview" aria-live="polite"></pre>
+  <div class="msg err" id="formMsg"></div>
+
+  <h2><span class="step">3</span>Send it</h2>
+  <div class="routes">
+    <div class="route">
+      <h4>As a GitHub issue</h4>
+      <p>Opens a public issue in the project's repository with your suggestion filled in. You review it on GitHub and click <b>Create</b>. Needs a free GitHub account.</p>
+      <label class="check"><input type="checkbox" id="inclPayload" checked> Include the Bitcoin-ready version, so the editors can also record it onchain</label>
+      <a class="btn" id="ghBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Open on GitHub</a>
+      <div class="msg" id="ghMsg"></div>
+    </div>
+    <div class="route">
+      <h4>In a Bitcoin transaction</h4>
+      <p>Builds an OP_RETURN payload in the <code>onchain-text/1</code> format, which anyone can read with the <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. You need a wallet that can add a data (OP_RETURN) output of this size, such as the wallet in your own Bitcoin Core node.</p>
+      <p>The payload is plain hex, so it can also travel by other routes, such as a mesh network, to anyone able to broadcast it.</p>
+      <button class="btn secondary" id="btcBtn" type="button" aria-disabled="true">Build the payload</button>
+    </div>
+  </div>
+
+  <section id="btc" class="hidden" aria-label="Bitcoin payload">
+    <div class="stats">
+      <div class="stat"><b>Payload</b><span id="sBytes">—</span></div>
+      <div class="stat"><b>Encoding</b><span id="sEnc">—</span></div>
+      <div class="stat"><b>Est. size</b><span id="sVsize">—</span></div>
+      <div class="stat"><b>Est. fee</b><span id="sFee">—</span></div>
+    </div>
+    <div class="inline-row note">
+      <label for="feeRate">Fee rate</label><input type="number" id="feeRate" min="1" step="0.1" value="2"> sat/vB
+      <span>Size assumes one SegWit input and one change output.</span>
+    </div>
+
+    <h3>SHA-256 of the text</h3>
+    <div class="hexbox"><textarea id="hSha" readonly rows="1" style="min-height:2.4rem"></textarea><button class="copy" data-copy="hSha" type="button">Copy</button></div>
+
+    <h3>Payload hex <span class="opt" style="text-transform:none;letter-spacing:0">(the <code>data</code> for Bitcoin Core; also what you paste into the reader to check it)</span></h3>
+    <div class="hexbox"><textarea id="hPayload" readonly></textarea><button class="copy" data-copy="hPayload" type="button">Copy</button></div>
+
+    <h3>OP_RETURN output script</h3>
+    <div class="hexbox"><textarea id="hScript" readonly style="min-height:3.5rem"></textarea><button class="copy" data-copy="hScript" type="button">Copy</button></div>
+
+    <h3>Bitcoin Core console</h3>
+    <p class="note">In Bitcoin-Qt's console (Window → Console), run these in order, pasting each result into the next step. Unlock the wallet first if it's encrypted.</p>
+    <div class="hexbox"><textarea id="hCmds" readonly style="min-height:9rem"></textarea><button class="copy" data-copy="hCmds" type="button">Copy</button></div>
+
+    <h3>After it's broadcast</h3>
+    <p class="note">Check it by pasting the transaction ID into the <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. Then add the transaction ID here, and the GitHub button above will include it, so the editors can find your suggestion and readers can verify it.</p>
+    <input type="text" id="txid" placeholder="Transaction ID (64 hex characters)" style="font-family:'IBM Plex Mono',monospace;font-size:.85rem">
+    <div class="msg" id="txMsg"></div>
+
+    <div class="warn">Data in a Bitcoin transaction is public and can't be edited or removed. Bitcoin Core 30 and later relay data outputs of this size by default. Nodes that keep the older 80-byte limit, including Bitcoin Knots by default, won't relay it, so confirmation may take longer.</div>
+    <p class="note">No Bitcoin? Send it on GitHub with the box above ticked. The payload goes into the issue, and the editors can publish exactly those bytes onchain later.</p>
+  </section>
+</main>
+
+<footer class="site">
+  Suggestions are reviewed by the editors before any change is made to the prosopography. Accepted changes appear in a new tagged release, with the change recorded in the repository's CHANGELOG.
+</footer>
+
+<script>
+(() => {
+  // ---- configuration --------------------------------------------------------------------------
+  // GitHub repository that receives issues. Detected automatically on <owner>.github.io/<repo>/;
+  // set REPO_OVERRIDE to "owner/repo" if the site moves to a custom domain.
+  const REPO_OVERRIDE = "";
+  const ISSUE_TEMPLATE = "suggestion.yml";
+  const MAX_URL = 7800;                       // keep prefilled GitHub URLs well under browser/server limits
+
+  const $ = (id) => document.getElementById(id);
+  const enc = new TextEncoder();
+  const KIND_LABEL = { correction:"Correction to an entry", new:"Missing person", source:"Source or reference", comment:"General comment" };
+  const DETAILS_LABEL = { correction:"What should change, and why", new:"What the sources say about this person",
+                          source:"What the source is and what it adds", comment:"Your comment" };
+  let DATA = null, lastPayload = null, btcOpen = false, seq = 0;
+
+  function repoSlug(){
+    if (REPO_OVERRIDE) return REPO_OVERRIDE;
+    const h = location.hostname;
+    if (!h.endsWith(".github.io")) return null;
+    const owner = h.slice(0, -".github.io".length);
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    const repo = seg && !seg.endsWith(".html") ? seg : `${owner}.github.io`;
+    return `${owner}/${repo}`;
+  }
+
+  fetch("data.json").then(r => r.ok ? r.json() : null).then(d => { if (d) { DATA = new Map(d.entries.map(e => [e.id, e])); showCurrent(); } }).catch(() => {});
+
+  const kind = () => document.querySelector('input[name=kind]:checked').value;
+  const val = (id) => $(id).value.trim();
+
+  function entry(){
+    const n = parseInt(val("entryId").replace(/[^0-9]/g, ""), 10);
+    return Number.isFinite(n) ? { id:n, e: DATA ? DATA.get(n) : null } : null;
+  }
+
+  function showCurrent(){
+    const box = $("current"), en = entry();
+    if (kind() !== "correction" || !en) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    if (!DATA) { box.textContent = "Loading the prosopography…"; return; }
+    if (!en.e) { box.innerHTML = `<span class="mono">№ ${String(en.id).padStart(4,"0")}</span> — no entry with this number.`; return; }
+    const e = en.e, esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    box.innerHTML = `<div><span class="mono">№ ${String(e.id).padStart(4,"0")}</span> <span class="nm">${esc(e.name)}</span></div>
+      <div>${[e.date, e.place].filter(Boolean).map(esc).join(" · ") || "<i>no date or place recorded</i>"}</div>
+      ${e.description ? `<div>${esc(e.description)}</div>` : ""}
+      <div class="mono">${[e.ref1,e.ref2,e.ref3,e.ref4].filter(Boolean).map(esc).join("; ")}</div>`;
+  }
+
+  function title(){
+    const k = kind(), en = entry();
+    if (k === "correction") return `Correction: № ${en ? String(en.id).padStart(4,"0") : "?"}${en && en.e ? " " + en.e.name : ""}`;
+    if (k === "new") return `Missing person: ${val("pName") || "?"}`;
+    if (k === "source") return "Source or reference";
+    return "General comment";
+  }
+
+  function compose(){
+    const k = kind(), en = entry(), L = [];
+    L.push("Visigothic Prosopography: suggestion", "");
+    L.push(`Type: ${KIND_LABEL[k]}`);
+    if (k === "correction") L.push(`Entry: ${en ? "№ " + String(en.id).padStart(4,"0") + (en.e ? " " + en.e.name : " (not found in the prosopography)") : "(no entry number given)"}`);
+    if (k === "new") {
+      L.push(`Name: ${val("pName") || "(not given)"}`);
+      if (val("pDate")) L.push(`Date: ${val("pDate")}`);
+      if (val("pPlace")) L.push(`Place: ${val("pPlace")}`);
+      if (val("pRole")) L.push(`Role or office: ${val("pRole")}`);
+    }
+    L.push("", `${DETAILS_LABEL[k]}:`, val("details") || "(empty)");
+    if (val("sources")) L.push("", "Sources:", val("sources"));
+    L.push("", `Contributor: ${val("contrib") || "anonymous"}`);
+    L.push(`Date submitted: ${new Date().toISOString().slice(0,10)}`);
+    return L.join("\n");
+  }
+
+  function problems(){
+    const k = kind(), p = [];
+    if (k === "correction") { const en = entry(); if (!en) p.push("Give the entry number."); else if (DATA && !en.e) p.push("There's no entry with that number."); }
+    if (k === "new" && !val("pName")) p.push("Give the person's name.");
+    if (!val("details")) p.push("Fill in the details.");
+    return p;
+  }
+
+  // ---- onchain-text/1 payload (decodable by web3-dh Bitcoin-text-reader) ----------------------
+  const hex = (u8) => [...u8].map(b => b.toString(16).padStart(2,"0")).join("");
+  async function sha256(u8){ return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", u8))); }
+  async function gzip(u8){
+    if (!("CompressionStream" in window)) return null;
+    return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+  }
+  async function buildPayload(text){
+    const raw = enc.encode(text);
+    const gz = await gzip(raw);
+    // Plain text stays readable in block explorers; compress only when it saves at least 20%.
+    const useGz = gz && gz.length <= raw.length * 0.8;
+    const body = useGz ? gz : raw;
+    const head = enc.encode("onchain-text/1\n" +
+      `title: Visigothic Prosopography suggestion: ${title().replace(/[\r\n]+/g, " ")}\n` +
+      "content-type: text/plain; charset=utf-8\n" +
+      `content-encoding: ${useGz ? "gzip" : "identity"}\n` +
+      `sha256: ${await sha256(raw)}\n\n`);
+    const payload = new Uint8Array(head.length + body.length);
+    payload.set(head); payload.set(body, head.length);
+    return { payload, sha: await sha256(raw), encoding: useGz ? "gzip" : "plain text" };
+  }
+  function opReturnScript(p){
+    const n = p.length;
+    const push = n <= 75 ? [n] : n <= 255 ? [0x4c, n] : [0x4d, n & 255, n >> 8];
+    const s = new Uint8Array(1 + push.length + n); s[0] = 0x6a; s.set(push, 1); s.set(p, 1 + push.length);
+    return s;
+  }
+  const varintLen = (n) => n < 0xfd ? 1 : n <= 0xffff ? 3 : 5;
+  function vsize(scriptLen){ return Math.ceil(10.5 + 68 + 31 + 8 + varintLen(scriptLen) + scriptLen); }
+
+  // ---- GitHub -------------------------------------------------------------------------------
+  function ghUrl(text){
+    const slug = repoSlug(); if (!slug) return null;
+    let body = text;
+    if (lastPayload && $("txid").value.trim().match(/^[0-9a-fA-F]{64}$/)) body += `\n\nBitcoin transaction: ${$("txid").value.trim().toLowerCase()}`;
+    if ($("inclPayload").checked && lastPayload) {
+      body += `\n\nSHA-256 of the text: ${lastPayload.sha}` +
+        `\n\n<details><summary>onchain-text/1 payload (${lastPayload.payload.length} bytes)</summary>\n\n\`\`\`\n${hex(lastPayload.payload)}\n\`\`\`\n</details>`;
+    }
+    const q = new URLSearchParams({ template: ISSUE_TEMPLATE, title: title(), suggestion: body });
+    let url = `https://github.com/${slug}/issues/new?${q}`;
+    if (url.length > MAX_URL && $("inclPayload").checked) {           // drop the payload hex, keep the hash
+      const q2 = new URLSearchParams({ template: ISSUE_TEMPLATE, title: title(), suggestion: text + (lastPayload ? `\n\nSHA-256 of the text: ${lastPayload.sha}` : "") });
+      url = `https://github.com/${slug}/issues/new?${q2}`;
+    }
+    return url.length > MAX_URL ? { url: `https://github.com/${slug}/issues/new?template=${ISSUE_TEMPLATE}&title=${encodeURIComponent(title())}`, long: true } : { url, long: false };
+  }
+
+  // ---- refresh --------------------------------------------------------------------------------
+  async function refresh(){
+    const my = ++seq;
+    const k = kind();
+    document.querySelectorAll("[data-for]").forEach(el => el.classList.toggle("hidden", el.dataset.for !== k));
+    $("detailsLabel").textContent = DETAILS_LABEL[k];
+    showCurrent();
+    const text = compose();
+    $("preview").textContent = text;
+    const p = problems();
+    $("formMsg").textContent = p.join(" ");
+    const ok = p.length === 0;
+    $("btcBtn").setAttribute("aria-disabled", String(!ok));
+    const built = ok ? await buildPayload(text) : null;
+    if (my !== seq) return;                      // a newer edit has already started rebuilding
+    lastPayload = built;
+    $("btc").classList.toggle("hidden", !(ok && btcOpen));
+    if (ok && btcOpen) showBtc();
+    const gh = ok ? ghUrl(text) : null;
+    const btn = $("ghBtn");
+    if (!ok) { btn.setAttribute("aria-disabled","true"); btn.href = "#"; $("ghMsg").textContent = ""; }
+    else if (!gh) { btn.setAttribute("aria-disabled","true"); btn.href = "#"; $("ghMsg").textContent = "The GitHub link works once the site is published on GitHub Pages."; }
+    else {
+      btn.setAttribute("aria-disabled","false"); btn.href = gh.url;
+      $("ghMsg").textContent = gh.long ? "Your suggestion is too long to fill in automatically. It has been copied when you click; paste it into the issue." : "";
+      btn.dataset.long = gh.long ? "1" : "";
+    }
+  }
+
+  function showBtc(){
+    if (!lastPayload) return;
+    const p = lastPayload.payload, s = opReturnScript(p), vs = vsize(s.length);
+    const rate = Math.max(parseFloat($("feeRate").value) || 1, 0.1);
+    $("sBytes").textContent = `${p.length.toLocaleString()} B`;
+    $("sEnc").textContent = lastPayload.encoding;
+    $("sVsize").textContent = `~${vs.toLocaleString()} vB`;
+    $("sFee").textContent = `~${Math.ceil(vs * rate).toLocaleString()} sats`;
+    $("hSha").value = lastPayload.sha;
+    $("hPayload").value = hex(p);
+    $("hScript").value = hex(s);
+    $("hCmds").value =
+`createrawtransaction "[]" "[{\\"data\\":\\"${hex(p)}\\"}]"
+
+fundrawtransaction <hex from step 1> "{\\"fee_rate\\":${rate}}"
+
+signrawtransactionwithwallet <hex from step 2>
+
+sendrawtransaction <hex from step 3>`;
+  }
+
+  $("form").addEventListener("input", refresh);
+  $("form").addEventListener("change", refresh);
+  $("inclPayload").addEventListener("change", refresh);
+  $("feeRate").addEventListener("input", showBtc);
+  $("txid").addEventListener("input", () => {
+    const t = $("txid").value.trim();
+    $("txMsg").textContent = !t ? "" : /^[0-9a-fA-F]{64}$/.test(t) ? "Added to the GitHub issue." : "A transaction ID is 64 hexadecimal characters.";
+    refresh();
+  });
+  $("btcBtn").addEventListener("click", () => {
+    if ($("btcBtn").getAttribute("aria-disabled") === "true") return;
+    btcOpen = true; $("btc").classList.remove("hidden"); showBtc(); $("btc").scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  $("ghBtn").addEventListener("click", async (ev) => {
+    if ($("ghBtn").getAttribute("aria-disabled") === "true") { ev.preventDefault(); return; }
+    if ($("ghBtn").dataset.long) { try { await navigator.clipboard.writeText(compose()); } catch {} }
+  });
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($(b.dataset.copy).value); b.textContent = "Copied"; }
+    catch { $(b.dataset.copy).select(); b.textContent = "Select ⌘C"; }
+    setTimeout(() => b.textContent = "Copy", 1500);
+  }));
+
+  const pre = new URLSearchParams(location.search).get("id");
+  if (pre && /^\d+$/.test(pre)) { $("entryId").value = pre; }
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visigothic Prosopography — Register</title>
-<meta name="description" content="A register of persons attested in the sources of early medieval Iberia, c. 400–800.">
+<title>Visigothic Prosopography</title>
+<meta name="description" content="Persons attested in the sources of early medieval Iberia, c. 400–800.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
@@ -27,6 +27,14 @@
   .subtitle{font-family:'Source Serif 4',serif; font-style:italic; color:var(--ink-soft); margin:.4rem 0 0; font-size:1.05rem;}
   .count-badge{font-family:'IBM Plex Mono',monospace; font-size:.85rem; color:var(--bronze);
     border:1px solid var(--rule); padding:.35rem .7rem; border-radius:2px; background:var(--white-panel);}
+  .head-right{display:flex; flex-direction:column; align-items:flex-end; gap:.9rem;}
+  nav.tabs{display:flex; gap:1.4rem;}
+  nav.tabs a{font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--ink-soft);
+    text-decoration:none; padding-bottom:.3rem; border-bottom:2px solid transparent;}
+  nav.tabs a:hover{color:var(--ink);}
+  nav.tabs a[aria-current=page]{color:var(--verdigris-deep); border-bottom-color:var(--verdigris);}
+  @media (max-width:600px){ .head-right{align-items:flex-start;} }
+  .suggest{font-size:.8rem; margin-top:.9rem; display:inline-block;}
 
   .layout{display:grid; grid-template-columns:290px 1fr; min-height:70vh;}
   @media (max-width:860px){ .layout{grid-template-columns:1fr;} .filters{border-right:none; border-bottom:1px solid var(--rule);} }
@@ -102,9 +110,15 @@
   <div class="eyebrow-row">
     <div>
       <h1>Visigothic Prosopography</h1>
-      <p class="subtitle">A register of persons attested in the sources of early medieval Iberia, c. 400–800</p>
+      <p class="subtitle">Persons attested in the sources of early medieval Iberia, c. 400–800</p>
     </div>
-    <div class="count-badge" id="countBadge">— entries</div>
+    <div class="head-right">
+      <nav class="tabs" aria-label="Site">
+        <a href="./" aria-current="page">Prosopography</a>
+        <a href="contribute.html">Contribute</a>
+      </nav>
+      <div class="count-badge" id="countBadge">— entries</div>
+    </div>
   </div>
 </header>
 
@@ -169,7 +183,7 @@
 
 <footer class="site">
   <div>Data: <a href="data.json" class="mono">data.json</a> — <span id="footCount">—</span> entries. Dates, gender and religion fields marked as inferred are editorial guesses derived from the source text and are flagged for review; religion is recorded only where the source states it.</div>
-  <div>Cite a fixed version of this register by its tagged release and commit hash in the repository.</div>
+  <div>Cite a fixed version of this prosopography by its tagged release and commit hash in the repository.</div>
 </footer>
 
 <script>
@@ -187,7 +201,7 @@
     .then(doc => { DATA = doc.entries; init(); })
     .catch(() => {
       $('resultsCount').textContent = 'data could not be loaded';
-      $('register').innerHTML = `<li class="notice">The register data (<code>data.json</code>) could not be loaded.
+      $('register').innerHTML = `<li class="notice">The prosopography data (<code>data.json</code>) could not be loaded.
         Browsers block this when the page is opened directly from disk. View it on the website, or run
         <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code>.</li>`;
     });
@@ -290,6 +304,7 @@
           <dt>entry by</dt><dd>${e.auth ? `<span class="sigla">${esc(e.auth)}</span>` : '—'}</dd>
           ${e.review_notes ? `<dt>${e.needs_review ? 'review' : 'data gaps'}</dt><dd${e.needs_review ? ' class="review"' : ''}>${esc(e.review_notes)}</dd>` : ''}
         </dl>
+        <a class="suggest" href="contribute.html?id=${e.id}">Suggest a correction to this entry →</a>
       </div>
     </li>`;
   }
