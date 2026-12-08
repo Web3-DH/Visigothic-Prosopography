@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.1 (December 2026)
+
+Site changes only. The data (`data.json`, 1,419 entries) is unchanged from v1.0.
+
+### Contribute page
+
+- **New page:** `contribute.html` lets readers suggest a correction to an entry, propose a missing person, point to a source or reference, or leave a general comment. The page shows the exact text before it is sent.
+- **Two ways to send.**
+  - **GitHub:** a public issue, filled in through a suggestion form (`.github/ISSUE_TEMPLATE/suggestion.yml`) and labeled `suggestion`. Blank issues are switched off.
+  - **Bitcoin:** an OP_RETURN payload in the `onchain-text/1` format, readable with the [Bitcoin Text Reader](https://web3-dh.github.io/Bitcoin-text-reader/). The page gives the payload hex, the output script, the SHA-256 of the text, the estimated size and fee in sats, and the Bitcoin Core console commands to publish it.
+- **Matching the two routes:** a GitHub issue can carry the onchain payload and its SHA-256, so the editors can publish exactly those bytes later, and a contributor can add the transaction ID once it is broadcast.
+- **Other transports:** the payload is plain hex, so it can travel by any route, such as a mesh network, to someone able to broadcast it.
+
+### Prosopography page
+
+- **Navigation:** tabs at the top right link the prosopography and the Contribute page.
+- **Corrections:** each expanded entry has a "Suggest a correction to this entry" link, which opens the Contribute page with that entry selected.
+- **Wording:** the site no longer calls the list a "register." The tab is named "Prosopography," and the subtitle reads "Persons attested in the sources of early medieval Iberia, c. 400–800."
+
 ## v1.0 (December 2026)
 
 First tagged release. Built from the master workbook (`Visigothic_Prosopography_-_new_with_IDs.xlsx`).
