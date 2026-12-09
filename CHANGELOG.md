@@ -14,7 +14,8 @@ Spanish edition of the site. The data (`data.json`, 1,419 entries) is unchanged 
 
 ### Site
 
-- **Language switch:** an EN | ES switch next to the tabs translates the interface on both pages, including filter labels, religion and gender values, date notes and review flags. The choice is remembered, and `?lang=es` links open the Spanish version.
+- **Language switch:** an EN | ES switch next to the tabs translates the interface on both pages, including filter labels, religion and gender values, date notes and review flags. The site always opens in English; a reader's choice of Spanish is remembered, and `?lang=es` links open the Spanish version.
+- **Unreviewed notice:** in Spanish mode, a notice across the top of the prosopography page says the translations are unreviewed drafts and that the English is the reference version.
 - **Search:** in either language, search covers both the English and the Spanish text.
 - **Contribute page:** in Spanish, a suggestion's text, GitHub title and onchain payload are written in Spanish.
 
