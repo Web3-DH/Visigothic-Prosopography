@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2 (December 2026)
+
+Spanish edition of the site. The data (`data.json`, 1,419 entries) is unchanged from v1.0 and v1.1.
+
+### Spanish translations
+
+- **New file:** `translations/es.json` holds Spanish translations of the description and other comments of the 1,250 entries that have them. The English in `data.json` remains the reference version and was not edited.
+- **Tied to the English:** each translation records the SHA-256 of the English it was made from. If the English is corrected later, the site shows the English with a note until the translation is updated.
+- **Unreviewed until checked:** all translations are drafts, labeled "traducción no revisada" on the site, with a link to show the English original.
+- **Conventions:** translated only from the English text. People of Visigothic and late Roman Hispania appear in their established Spanish forms (Recaredo, Leovigildo, Isidoro, Leandro, Hidacio); Franks, Ostrogoths, Arabs, popes and others outside Hispania, Latin terms, reference sigla and citations are as written in the English.
+- **Places:** place names written in English (Seville, Narbonne, Ebro valley) are shown in Spanish, both in the text and in the place field, through a places table in `translations/es.json`. The place values in `data.json` are unchanged.
+
+### Site
+
+- **Language switch:** an EN | ES switch next to the tabs translates the interface on both pages, including filter labels, religion and gender values, date notes and review flags. The choice is remembered, and `?lang=es` links open the Spanish version.
+- **Search:** in either language, search covers both the English and the Spanish text.
+- **Contribute page:** in Spanish, a suggestion's text, GitHub title and onchain payload are written in Spanish.
+
 ## v1.1 (December 2026)
 
 Site changes only. The data (`data.json`, 1,419 entries) is unchanged from v1.0.

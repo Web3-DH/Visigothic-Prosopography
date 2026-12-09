@@ -7,6 +7,8 @@ Persons attested in the sources of early medieval Iberia, c. 400–800.
 | Path | What it is |
 |---|---|
 | `index.html` | The searchable prosopography (served by GitHub Pages) |
+| `lang.js` | The English / Spanish switch shared by both pages |
+| `translations/es.json` | Spanish translations of each entry's description and comments, kept separate from the English |
 | `contribute.html` | The Contribute page: suggestions sent as GitHub issues or as Bitcoin OP_RETURN payloads |
 | `.github/ISSUE_TEMPLATE/` | The suggestion form used for GitHub issues; blank issues are switched off |
 | `data.json` | The dataset: 1,419 entries, one block per entry |
@@ -23,6 +25,12 @@ Persons attested in the sources of early medieval Iberia, c. 400–800.
 - `needs_review`, `has_data_gap`, `review_notes`: editorial flags
 
 Inferred values are editorial guesses, not attestations, and are marked as such on the site.
+
+## Spanish translations
+
+`translations/es.json` holds a Spanish version of each entry's description and other comments. The English in `data.json` is the reference version and is never edited for translation. Each translated entry carries `source_sha256`, the SHA-256 of the English text it was made from (`JSON.stringify([description, other_comments])`). If the English later changes, the site sees that the hashes differ and shows the English with a note instead of an outdated translation.
+
+Every translation starts as `unreviewed` and is labeled "traducción no revisada" on the site until a reviewer marks it `reviewed`. Readers choose the language with the EN | ES switch, and a link can set it with `?lang=es`.
 
 ## Suggestions
 

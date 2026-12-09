@@ -97,6 +97,10 @@
   .msg.err{color:var(--sienna);}
 
   footer.site{border-top:1px solid var(--rule); padding:1.6rem 2.5rem 2.4rem; font-size:.84rem; color:var(--ink-soft); line-height:1.6;}
+  .langswitch{display:flex; gap:.15rem; border:1px solid var(--rule); border-radius:2px; overflow:hidden;}
+  .langswitch button{background:var(--white-panel); border:none; padding:.2rem .5rem; font-size:.72rem; letter-spacing:.1em; font-weight:600; color:var(--ink-soft); cursor:pointer;}
+  .langswitch button[aria-pressed=true]{background:var(--verdigris); color:#fff;}
+  .nav-row{display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; justify-content:flex-end;}
 </style>
 </head>
 <body>
@@ -104,122 +108,129 @@
 <header class="site">
   <div class="eyebrow-row">
     <div>
-      <h1>Visigothic Prosopography</h1>
-      <p class="subtitle">Persons attested in the sources of early medieval Iberia, c. 400–800</p>
+      <h1 data-i18n="title">Visigothic Prosopography</h1>
+      <p class="subtitle" data-i18n="subtitle">Persons attested in the sources of early medieval Iberia, c. 400–800</p>
     </div>
     <div class="head-right">
-      <nav class="tabs" aria-label="Site">
-        <a href="./">Prosopography</a>
-        <a href="contribute.html" aria-current="page">Contribute</a>
-      </nav>
+      <div class="nav-row">
+        <nav class="tabs" aria-label="Site" data-i18n-aria="nav.aria">
+          <a href="./" data-base="./" data-i18n="nav.pros">Prosopography</a>
+          <a href="contribute.html" data-base="contribute.html" aria-current="page" data-i18n="nav.contrib">Contribute</a>
+        </nav>
+        <div class="langswitch" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
 <main>
   <div class="intro">
-    <p>The prosopography grows through corrections and additions from readers. Use this page to suggest a correction to an entry, propose a person who is missing, point us to a source, or leave a general comment. The editors review every suggestion against the sources before anything changes in the prosopography.</p>
-    <p class="note">Suggestions are public. You can send one as a GitHub issue, which needs a free GitHub account at least 30 days old, or publish it in a Bitcoin transaction. Either way, don't include anything you wouldn't want to be public permanently.</p>
+    <p data-i18n="intro1">The prosopography grows through corrections and additions from readers. Use this page to suggest a correction to an entry, propose a person who is missing, point us to a source, or leave a general comment. The editors review every suggestion against the sources before anything changes in the prosopography.</p>
+    <p class="note" data-i18n="intro2">Suggestions are public. You can send one as a GitHub issue, which needs a free GitHub account at least 30 days old, or publish it in a Bitcoin transaction. Either way, don't include anything you wouldn't want to be public permanently.</p>
   </div>
 
   <form id="form" autocomplete="off" novalidate>
-    <h2><span class="step">1</span>What would you like to suggest?</h2>
+    <h2><span class="step">1</span><span data-i18n="h1">What would you like to suggest?</span></h2>
     <fieldset class="types" id="types">
-      <legend class="hidden">Kind of suggestion</legend>
-      <label><input type="radio" name="kind" value="correction" checked><span>Correction to an entry<small>Something in an existing entry is wrong or incomplete</small></span></label>
-      <label><input type="radio" name="kind" value="new"><span>Missing person<small>Someone attested in the sources who isn't in the prosopography</small></span></label>
-      <label><input type="radio" name="kind" value="source"><span>Source or reference<small>An edition, inscription, charter or study we should use</small></span></label>
-      <label><input type="radio" name="kind" value="comment"><span>General comment<small>Anything else about the prosopography</small></span></label>
+      <legend class="hidden" data-i18n="kind.legend">Kind of suggestion</legend>
+      <label><input type="radio" name="kind" value="correction" checked><span><span data-i18n="k.correction">Correction to an entry</span><small data-i18n="k.correction.d">Something in an existing entry is wrong or incomplete</small></span></label>
+      <label><input type="radio" name="kind" value="new"><span><span data-i18n="k.new">Missing person</span><small data-i18n="k.new.d">Someone attested in the sources who isn't in the prosopography</small></span></label>
+      <label><input type="radio" name="kind" value="source"><span><span data-i18n="k.source">Source or reference</span><small data-i18n="k.source.d">An edition, inscription, charter or study we should use</small></span></label>
+      <label><input type="radio" name="kind" value="comment"><span><span data-i18n="k.comment">General comment</span><small data-i18n="k.comment.d">Anything else about the prosopography</small></span></label>
     </fieldset>
 
     <div class="grid">
       <div class="field full" data-for="correction">
-        <label for="entryId">Entry number</label>
-        <input type="text" id="entryId" inputmode="numeric" placeholder="e.g. 412 (shown as № 0412 in the list)">
+        <label for="entryId" data-i18n="l.entry">Entry number</label>
+        <input type="text" id="entryId" inputmode="numeric" placeholder="e.g. 412 (shown as № 0412 in the list)" data-i18n-ph="ph.entry">
         <div class="current hidden" id="current"></div>
       </div>
 
-      <div class="field" data-for="new"><label for="pName">Name</label><input type="text" id="pName" placeholder="As attested"></div>
-      <div class="field" data-for="new"><label for="pDate">Date <span class="opt">(optional)</span></label><input type="text" id="pDate" placeholder="e.g. 653, 7th c., …683…"></div>
-      <div class="field" data-for="new"><label for="pPlace">Place <span class="opt">(optional)</span></label><input type="text" id="pPlace"></div>
-      <div class="field" data-for="new"><label for="pRole">Role or office <span class="opt">(optional)</span></label><input type="text" id="pRole" placeholder="e.g. bishop of Mérida, comes"></div>
+      <div class="field" data-for="new"><label for="pName" data-i18n="l.name">Name</label><input type="text" id="pName" placeholder="As attested" data-i18n-ph="ph.name"></div>
+      <div class="field" data-for="new"><label for="pDate" data-i18n="l.date">Date <span class="opt">(optional)</span></label><input type="text" id="pDate" placeholder="e.g. 653, 7th c., …683…" data-i18n-ph="ph.date"></div>
+      <div class="field" data-for="new"><label for="pPlace" data-i18n="l.place">Place <span class="opt">(optional)</span></label><input type="text" id="pPlace"></div>
+      <div class="field" data-for="new"><label for="pRole" data-i18n="l.role">Role or office <span class="opt">(optional)</span></label><input type="text" id="pRole" placeholder="e.g. bishop of Mérida, comes" data-i18n-ph="ph.role"></div>
 
       <div class="field full">
         <label for="details" id="detailsLabel">Details</label>
         <textarea id="details" placeholder=""></textarea>
       </div>
       <div class="field full">
-        <label for="sources">Sources and references <span class="opt">(editions, page or line numbers, inscriptions)</span></label>
-        <textarea id="sources" style="min-height:4.5rem" placeholder="e.g. PLRE II 412; ICERV 287; Conc. Tol. XIII (683), subscriptions"></textarea>
+        <label for="sources" data-i18n="l.sources">Sources and references <span class="opt">(editions, page or line numbers, inscriptions)</span></label>
+        <textarea id="sources" style="min-height:4.5rem" placeholder="e.g. PLRE II 412; ICERV 287; Conc. Tol. XIII (683), subscriptions" data-i18n-ph="ph.sources"></textarea>
       </div>
       <div class="field full">
-        <label for="contrib">Your name <span class="opt">(optional, as you'd like to be credited; it will be public)</span></label>
+        <label for="contrib" data-i18n="l.contrib">Your name <span class="opt">(optional, as you'd like to be credited; it will be public)</span></label>
         <input type="text" id="contrib">
       </div>
     </div>
   </form>
 
-  <h2><span class="step">2</span>Check your suggestion</h2>
-  <p class="note">This is exactly what will be sent.</p>
+  <h2><span class="step">2</span><span data-i18n="h2">Check your suggestion</span></h2>
+  <p class="note" data-i18n="h2.note">This is exactly what will be sent.</p>
   <pre class="preview" id="preview" aria-live="polite"></pre>
   <div class="msg err" id="formMsg"></div>
 
-  <h2><span class="step">3</span>Send it</h2>
+  <h2><span class="step">3</span><span data-i18n="h3">Send it</span></h2>
   <div class="routes">
     <div class="route">
-      <h4>As a GitHub issue</h4>
-      <p>Opens a public issue in the project's repository with your suggestion filled in. You review it on GitHub and click <b>Create</b>. Needs a free GitHub account that is at least 30 days old.</p>
-      <label class="check"><input type="checkbox" id="inclPayload" checked> Include the Bitcoin-ready version, so the editors can also record it onchain</label>
-      <a class="btn" id="ghBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Open on GitHub</a>
+      <h4 data-i18n="gh.h">As a GitHub issue</h4>
+      <p data-i18n="gh.p">Opens a public issue in the project's repository with your suggestion filled in. You review it on GitHub and click <b>Create</b>. Needs a free GitHub account that is at least 30 days old.</p>
+      <label class="check"><input type="checkbox" id="inclPayload" checked> <span data-i18n="gh.incl">Include the Bitcoin-ready version, so the editors can also record it onchain</span></label>
+      <a class="btn" id="ghBtn" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="gh.btn">Open on GitHub</a>
       <div class="msg" id="ghMsg"></div>
     </div>
     <div class="route">
-      <h4>In a Bitcoin transaction</h4>
-      <p>Builds an OP_RETURN payload in the <code>onchain-text/1</code> format, which anyone can read with the <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. You need a wallet that can add a data (OP_RETURN) output of this size, such as the wallet in your own Bitcoin Core node.</p>
-      <p>The payload is plain hex, so it can also travel by other routes, such as a mesh network, to anyone able to broadcast it.</p>
-      <button class="btn secondary" id="btcBtn" type="button" aria-disabled="true">Build the payload</button>
+      <h4 data-i18n="btc.h">In a Bitcoin transaction</h4>
+      <p data-i18n="btc.p">Builds an OP_RETURN payload in the <code>onchain-text/1</code> format, which anyone can read with the <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. You need a wallet that can add a data (OP_RETURN) output of this size, such as the wallet in your own Bitcoin Core node.</p>
+      <p data-i18n="btc.mesh">The payload is plain hex, so it can also travel by other routes, such as a mesh network, to anyone able to broadcast it.</p>
+      <button class="btn secondary" id="btcBtn" type="button" aria-disabled="true" data-i18n="btc.btn">Build the payload</button>
     </div>
   </div>
 
   <section id="btc" class="hidden" aria-label="Bitcoin payload">
     <div class="stats">
-      <div class="stat"><b>Payload</b><span id="sBytes">—</span></div>
-      <div class="stat"><b>Encoding</b><span id="sEnc">—</span></div>
-      <div class="stat"><b>Est. size</b><span id="sVsize">—</span></div>
-      <div class="stat"><b>Est. fee</b><span id="sFee">—</span></div>
+      <div class="stat"><b data-i18n="s.payload">Payload</b><span id="sBytes">—</span></div>
+      <div class="stat"><b data-i18n="s.enc">Encoding</b><span id="sEnc">—</span></div>
+      <div class="stat"><b data-i18n="s.size">Est. size</b><span id="sVsize">—</span></div>
+      <div class="stat"><b data-i18n="s.fee">Est. fee</b><span id="sFee">—</span></div>
     </div>
     <div class="inline-row note">
-      <label for="feeRate">Fee rate</label><input type="number" id="feeRate" min="1" step="0.1" value="2"> sat/vB
-      <span>Size assumes one SegWit input and one change output.</span>
+      <label for="feeRate" data-i18n="s.rate">Fee rate</label><input type="number" id="feeRate" min="1" step="0.1" value="2"> sat/vB
+      <span data-i18n="s.assume">Size assumes one SegWit input and one change output.</span>
     </div>
 
-    <h3>SHA-256 of the text</h3>
-    <div class="hexbox"><textarea id="hSha" readonly rows="1" style="min-height:2.4rem"></textarea><button class="copy" data-copy="hSha" type="button">Copy</button></div>
+    <h3 data-i18n="x.sha">SHA-256 of the text</h3>
+    <div class="hexbox"><textarea id="hSha" readonly rows="1" style="min-height:2.4rem"></textarea><button class="copy" data-copy="hSha" type="button" data-i18n="copy">Copy</button></div>
 
-    <h3>Payload hex <span class="opt" style="text-transform:none;letter-spacing:0">(the <code>data</code> for Bitcoin Core; also what you paste into the reader to check it)</span></h3>
-    <div class="hexbox"><textarea id="hPayload" readonly></textarea><button class="copy" data-copy="hPayload" type="button">Copy</button></div>
+    <h3 data-i18n="x.payload">Payload hex <span class="opt" style="text-transform:none;letter-spacing:0">(the <code>data</code> for Bitcoin Core; also what you paste into the reader to check it)</span></h3>
+    <div class="hexbox"><textarea id="hPayload" readonly></textarea><button class="copy" data-copy="hPayload" type="button" data-i18n="copy">Copy</button></div>
 
-    <h3>OP_RETURN output script</h3>
-    <div class="hexbox"><textarea id="hScript" readonly style="min-height:3.5rem"></textarea><button class="copy" data-copy="hScript" type="button">Copy</button></div>
+    <h3 data-i18n="x.script">OP_RETURN output script</h3>
+    <div class="hexbox"><textarea id="hScript" readonly style="min-height:3.5rem"></textarea><button class="copy" data-copy="hScript" type="button" data-i18n="copy">Copy</button></div>
 
-    <h3>Bitcoin Core console</h3>
-    <p class="note">In Bitcoin-Qt's console (Window → Console), run these in order, pasting each result into the next step. Unlock the wallet first if it's encrypted.</p>
-    <div class="hexbox"><textarea id="hCmds" readonly style="min-height:9rem"></textarea><button class="copy" data-copy="hCmds" type="button">Copy</button></div>
+    <h3 data-i18n="x.core">Bitcoin Core console</h3>
+    <p class="note" data-i18n="x.core.p">In Bitcoin-Qt's console (Window → Console), run these in order, pasting each result into the next step. Unlock the wallet first if it's encrypted.</p>
+    <div class="hexbox"><textarea id="hCmds" readonly style="min-height:9rem"></textarea><button class="copy" data-copy="hCmds" type="button" data-i18n="copy">Copy</button></div>
 
-    <h3>After it's broadcast</h3>
-    <p class="note">Check it by pasting the transaction ID into the <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. Then add the transaction ID here, and the GitHub button above will include it, so the editors can find your suggestion and readers can verify it.</p>
-    <input type="text" id="txid" placeholder="Transaction ID (64 hex characters)" style="font-family:'IBM Plex Mono',monospace;font-size:.85rem">
+    <h3 data-i18n="x.after">After it's broadcast</h3>
+    <p class="note" data-i18n="x.after.p">Check it by pasting the transaction ID into the <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. Then add the transaction ID here, and the GitHub button above will include it, so the editors can find your suggestion and readers can verify it.</p>
+    <input type="text" id="txid" placeholder="Transaction ID (64 hex characters)" data-i18n-ph="ph.txid" style="font-family:'IBM Plex Mono',monospace;font-size:.85rem">
     <div class="msg" id="txMsg"></div>
 
-    <div class="warn">Data in a Bitcoin transaction is public and can't be edited or removed. Bitcoin Core 30 and later relay data outputs of this size by default. Nodes that keep the older 80-byte limit, including Bitcoin Knots by default, won't relay it, so confirmation may take longer.</div>
-    <p class="note">No Bitcoin? Send it on GitHub with the box above ticked. The payload goes into the issue, and the editors can publish exactly those bytes onchain later.</p>
+    <div class="warn" data-i18n="x.warn">Data in a Bitcoin transaction is public and can't be edited or removed. Bitcoin Core 30 and later relay data outputs of this size by default. Nodes that keep the older 80-byte limit, including Bitcoin Knots by default, won't relay it, so confirmation may take longer.</div>
+    <p class="note" data-i18n="x.nobtc">No Bitcoin? Send it on GitHub with the box above ticked. The payload goes into the issue, and the editors can publish exactly those bytes onchain later.</p>
   </section>
 </main>
 
-<footer class="site">
+<footer class="site" data-i18n="foot">
   Suggestions are reviewed by the editors before any change is made to the prosopography. Accepted changes appear in a new tagged release, with the change recorded in the repository's CHANGELOG.
 </footer>
 
+<script src="lang.js"></script>
 <script>
 (() => {
   // ---- configuration --------------------------------------------------------------------------
@@ -229,11 +240,110 @@
   const ISSUE_TEMPLATE = "suggestion.yml";
   const MAX_URL = 7800;                       // keep prefilled GitHub URLs well under browser/server limits
 
+  const STR = {
+    "doc.title": {en:"Visigothic Prosopography — Contribute", es:"Prosopografía visigoda — Contribuir"},
+    "title": {en:"Visigothic Prosopography", es:"Prosopografía visigoda"},
+    "subtitle": {en:"Persons attested in the sources of early medieval Iberia, c. 400–800", es:"Personas atestiguadas en las fuentes de la Iberia altomedieval, c. 400–800"},
+    "nav.aria": {en:"Site", es:"Sitio"}, "nav.pros": {en:"Prosopography", es:"Prosopografía"}, "nav.contrib": {en:"Contribute", es:"Contribuir"},
+    "intro1": {en:"The prosopography grows through corrections and additions from readers. Use this page to suggest a correction to an entry, propose a person who is missing, point us to a source, or leave a general comment. The editors review every suggestion against the sources before anything changes in the prosopography.",
+               es:"La prosopografía crece gracias a las correcciones y aportaciones de sus lectores. Use esta página para sugerir una corrección a una entrada, proponer una persona que falta, indicarnos una fuente o dejar un comentario general. Los editores cotejan cada sugerencia con las fuentes antes de cambiar nada en la prosopografía."},
+    "intro2": {en:"Suggestions are public. You can send one as a GitHub issue, which needs a free GitHub account at least 30 days old, or publish it in a Bitcoin transaction. Either way, don't include anything you wouldn't want to be public permanently.",
+               es:"Las sugerencias son públicas. Puede enviarlas como una incidencia (issue) de GitHub, para lo que necesita una cuenta gratuita de GitHub con al menos 30 días de antigüedad, o publicarlas en una transacción de Bitcoin. En ambos casos, no incluya nada que no quiera que sea público para siempre."},
+    "h1": {en:"What would you like to suggest?", es:"¿Qué desea sugerir?"},
+    "kind.legend": {en:"Kind of suggestion", es:"Tipo de sugerencia"},
+    "k.correction": {en:"Correction to an entry", es:"Corrección a una entrada"},
+    "k.correction.d": {en:"Something in an existing entry is wrong or incomplete", es:"Algo en una entrada existente es erróneo o está incompleto"},
+    "k.new": {en:"Missing person", es:"Persona que falta"},
+    "k.new.d": {en:"Someone attested in the sources who isn't in the prosopography", es:"Alguien atestiguado en las fuentes que no está en la prosopografía"},
+    "k.source": {en:"Source or reference", es:"Fuente o referencia"},
+    "k.source.d": {en:"An edition, inscription, charter or study we should use", es:"Una edición, inscripción, documento o estudio que deberíamos usar"},
+    "k.comment": {en:"General comment", es:"Comentario general"},
+    "k.comment.d": {en:"Anything else about the prosopography", es:"Cualquier otra cosa sobre la prosopografía"},
+    "l.entry": {en:"Entry number", es:"Número de entrada"},
+    "ph.entry": {en:"e.g. 412 (shown as № 0412 in the list)", es:"p. ej. 412 (aparece como № 0412 en la lista)"},
+    "l.name": {en:"Name", es:"Nombre"}, "ph.name": {en:"As attested", es:"Tal como está atestiguado"},
+    "l.date": {en:'Date <span class="opt">(optional)</span>', es:'Fecha <span class="opt">(opcional)</span>'},
+    "ph.date": {en:"e.g. 653, 7th c., …683…", es:"p. ej. 653, s. VII, …683…"},
+    "l.place": {en:'Place <span class="opt">(optional)</span>', es:'Lugar <span class="opt">(opcional)</span>'},
+    "l.role": {en:'Role or office <span class="opt">(optional)</span>', es:'Función o cargo <span class="opt">(opcional)</span>'},
+    "ph.role": {en:"e.g. bishop of Mérida, comes", es:"p. ej. obispo de Mérida, comes"},
+    "l.sources": {en:'Sources and references <span class="opt">(editions, page or line numbers, inscriptions)</span>', es:'Fuentes y referencias <span class="opt">(ediciones, números de página o de línea, inscripciones)</span>'},
+    "ph.sources": {en:"e.g. PLRE II 412; ICERV 287; Conc. Tol. XIII (683), subscriptions", es:"p. ej. PLRE II 412; ICERV 287; Conc. Tol. XIII (683), suscripciones"},
+    "l.contrib": {en:'Your name <span class="opt">(optional, as you\'d like to be credited; it will be public)</span>', es:'Su nombre <span class="opt">(opcional, tal como quiera que figure; será público)</span>'},
+    "d.correction": {en:"What should change, and why", es:"Qué debería cambiar y por qué"},
+    "d.new": {en:"What the sources say about this person", es:"Qué dicen las fuentes sobre esta persona"},
+    "d.source": {en:"What the source is and what it adds", es:"Qué fuente es y qué aporta"},
+    "d.comment": {en:"Your comment", es:"Su comentario"},
+    "h2": {en:"Check your suggestion", es:"Revise su sugerencia"},
+    "h2.note": {en:"This is exactly what will be sent.", es:"Esto es exactamente lo que se enviará."},
+    "h3": {en:"Send it", es:"Envíela"},
+    "gh.h": {en:"As a GitHub issue", es:"Como incidencia de GitHub"},
+    "gh.p": {en:"Opens a public issue in the project's repository with your suggestion filled in. You review it on GitHub and click <b>Create</b>. Needs a free GitHub account that is at least 30 days old.",
+             es:"Abre una incidencia pública en el repositorio del proyecto con su sugerencia ya rellenada. Usted la revisa en GitHub y hace clic en <b>Create</b>. Necesita una cuenta gratuita de GitHub con al menos 30 días de antigüedad."},
+    "gh.incl": {en:"Include the Bitcoin-ready version, so the editors can also record it onchain", es:"Incluir la versión lista para Bitcoin, para que los editores puedan registrarla también onchain"},
+    "gh.btn": {en:"Open on GitHub", es:"Abrir en GitHub"},
+    "gh.notpages": {en:"The GitHub link works once the site is published on GitHub Pages.", es:"El enlace a GitHub funciona cuando el sitio está publicado en GitHub Pages."},
+    "gh.long": {en:"Your suggestion is too long to fill in automatically. It has been copied when you click; paste it into the issue.", es:"Su sugerencia es demasiado larga para rellenarla automáticamente. Se copiará al hacer clic; péguela en la incidencia."},
+    "btc.h": {en:"In a Bitcoin transaction", es:"En una transacción de Bitcoin"},
+    "btc.p": {en:'Builds an OP_RETURN payload in the <code>onchain-text/1</code> format, which anyone can read with the <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. You need a wallet that can add a data (OP_RETURN) output of this size, such as the wallet in your own Bitcoin Core node.',
+              es:'Genera un payload OP_RETURN en el formato <code>onchain-text/1</code>, que cualquiera puede leer con el <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. Necesita un monedero que pueda añadir una salida de datos (OP_RETURN) de este tamaño, como el monedero de su propio nodo Bitcoin Core.'},
+    "btc.mesh": {en:"The payload is plain hex, so it can also travel by other routes, such as a mesh network, to anyone able to broadcast it.", es:"El payload es hexadecimal plano, así que también puede viajar por otras vías, como una red mesh, hasta cualquiera que pueda difundirlo."},
+    "btc.btn": {en:"Build the payload", es:"Generar el payload"},
+    "s.payload": {en:"Payload", es:"Payload"}, "s.enc": {en:"Encoding", es:"Codificación"}, "s.size": {en:"Est. size", es:"Tamaño est."}, "s.fee": {en:"Est. fee", es:"Comisión est."},
+    "s.rate": {en:"Fee rate", es:"Tasa de comisión"},
+    "s.assume": {en:"Size assumes one SegWit input and one change output.", es:"El tamaño supone una entrada SegWit y una salida de cambio."},
+    "enc.plain": {en:"plain text", es:"texto plano"}, "enc.gzip": {en:"gzip", es:"gzip"},
+    "x.sha": {en:"SHA-256 of the text", es:"SHA-256 del texto"},
+    "x.payload": {en:'Payload hex <span class="opt" style="text-transform:none;letter-spacing:0">(the <code>data</code> for Bitcoin Core; also what you paste into the reader to check it)</span>',
+                  es:'Payload en hex <span class="opt" style="text-transform:none;letter-spacing:0">(el <code>data</code> para Bitcoin Core; también lo que se pega en el lector para comprobarlo)</span>'},
+    "x.script": {en:"OP_RETURN output script", es:"Script de la salida OP_RETURN"},
+    "x.core": {en:"Bitcoin Core console", es:"Consola de Bitcoin Core"},
+    "x.core.p": {en:"In Bitcoin-Qt's console (Window → Console), run these in order, pasting each result into the next step. Unlock the wallet first if it's encrypted.",
+                 es:"En la consola de Bitcoin-Qt (Ventana → Consola), ejecute estos comandos en orden, pegando cada resultado en el paso siguiente. Desbloquee antes el monedero si está cifrado."},
+    "x.after": {en:"After it's broadcast", es:"Después de difundirla"},
+    "x.after.p": {en:'Check it by pasting the transaction ID into the <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. Then add the transaction ID here, and the GitHub button above will include it, so the editors can find your suggestion and readers can verify it.',
+                  es:'Compruébela pegando el ID de la transacción en el <a href="https://web3-dh.github.io/Bitcoin-text-reader/" target="_blank" rel="noopener">Bitcoin Text Reader</a>. Después añada aquí el ID de la transacción y el botón de GitHub lo incluirá, para que los editores encuentren su sugerencia y los lectores puedan verificarla.'},
+    "ph.txid": {en:"Transaction ID (64 hex characters)", es:"ID de la transacción (64 caracteres hexadecimales)"},
+    "tx.ok": {en:"Added to the GitHub issue.", es:"Añadido a la incidencia de GitHub."},
+    "tx.bad": {en:"A transaction ID is 64 hexadecimal characters.", es:"Un ID de transacción tiene 64 caracteres hexadecimales."},
+    "x.warn": {en:"Data in a Bitcoin transaction is public and can't be edited or removed. Bitcoin Core 30 and later relay data outputs of this size by default. Nodes that keep the older 80-byte limit, including Bitcoin Knots by default, won't relay it, so confirmation may take longer.",
+               es:"Los datos de una transacción de Bitcoin son públicos y no se pueden editar ni eliminar. Bitcoin Core 30 y posteriores retransmiten por defecto salidas de datos de este tamaño. Los nodos que mantienen el antiguo límite de 80 bytes, incluido Bitcoin Knots por defecto, no la retransmitirán, por lo que la confirmación puede tardar más."},
+    "x.nobtc": {en:"No Bitcoin? Send it on GitHub with the box above ticked. The payload goes into the issue, and the editors can publish exactly those bytes onchain later.",
+                es:"¿No tiene bitcoin? Envíela por GitHub con la casilla de arriba marcada. El payload se incluye en la incidencia y los editores podrán publicar después exactamente esos bytes onchain."},
+    "copy": {en:"Copy", es:"Copiar"}, "copied": {en:"Copied", es:"Copiado"}, "select": {en:"Select ⌘C", es:"Seleccione ⌘C"},
+    "foot": {en:"Suggestions are reviewed by the editors before any change is made to the prosopography. Accepted changes appear in a new tagged release, with the change recorded in the repository's CHANGELOG.",
+             es:"Los editores revisan las sugerencias antes de introducir cualquier cambio en la prosopografía. Los cambios aceptados aparecen en una nueva versión etiquetada, con el cambio registrado en el CHANGELOG del repositorio."},
+    "cur.loading": {en:"Loading the prosopography…", es:"Cargando la prosopografía…"},
+    "cur.none": {en:"no entry with this number.", es:"no hay ninguna entrada con este número."},
+    "cur.nodate": {en:"no date or place recorded", es:"sin fecha ni lugar registrados"},
+    "p.entry": {en:"Give the entry number.", es:"Indique el número de entrada."},
+    "p.noentry": {en:"There's no entry with that number.", es:"No hay ninguna entrada con ese número."},
+    "p.name": {en:"Give the person's name.", es:"Indique el nombre de la persona."},
+    "p.details": {en:"Fill in the details.", es:"Rellene los detalles."},
+    // text of the suggestion itself
+    "c.head": {en:"Visigothic Prosopography: suggestion", es:"Prosopografía visigoda: sugerencia"},
+    "c.type": {en:"Type", es:"Tipo"}, "c.entry": {en:"Entry", es:"Entrada"},
+    "c.notfound": {en:" (not found in the prosopography)", es:" (no se encuentra en la prosopografía)"},
+    "c.noid": {en:"(no entry number given)", es:"(no se indicó número de entrada)"},
+    "c.name": {en:"Name", es:"Nombre"}, "c.notgiven": {en:"(not given)", es:"(no indicado)"},
+    "c.date": {en:"Date", es:"Fecha"}, "c.place": {en:"Place", es:"Lugar"}, "c.role": {en:"Role or office", es:"Función o cargo"},
+    "c.empty": {en:"(empty)", es:"(vacío)"}, "c.sources": {en:"Sources", es:"Fuentes"},
+    "c.contrib": {en:"Contributor", es:"Colaborador/a"}, "c.anon": {en:"anonymous", es:"anónimo"},
+    "c.submitted": {en:"Date submitted", es:"Fecha de envío"}, "c.lang": {en:"Language", es:"Idioma"},
+    "c.langval": {en:"English", es:"español"},
+    "t.correction": {en:"Correction", es:"Corrección"}, "t.new": {en:"Missing person", es:"Persona que falta"},
+    "t.source": {en:"Source or reference", es:"Fuente o referencia"}, "t.comment": {en:"General comment", es:"Comentario general"},
+    "pl.title": {en:"Visigothic Prosopography suggestion", es:"Sugerencia a la Prosopografía visigoda"},
+    "gh.tx": {en:"Bitcoin transaction", es:"Transacción de Bitcoin"},
+    "gh.sha": {en:"SHA-256 of the text", es:"SHA-256 del texto"},
+    "gh.payload": {en:"onchain-text/1 payload ({n} bytes)", es:"payload onchain-text/1 ({n} bytes)"},
+    "cmd.1": {en:"<hex from step 1>", es:"<hex del paso 1>"}, "cmd.2": {en:"<hex from step 2>", es:"<hex del paso 2>"}, "cmd.3": {en:"<hex from step 3>", es:"<hex del paso 3>"},
+  };
+  I18N.init(STR);
+  const t = I18N.t;
+
   const $ = (id) => document.getElementById(id);
   const enc = new TextEncoder();
-  const KIND_LABEL = { correction:"Correction to an entry", new:"Missing person", source:"Source or reference", comment:"General comment" };
-  const DETAILS_LABEL = { correction:"What should change, and why", new:"What the sources say about this person",
-                          source:"What the source is and what it adds", comment:"Your comment" };
   let DATA = null, lastPayload = null, btcOpen = false, seq = 0;
 
   function repoSlug(){
@@ -260,46 +370,46 @@
     const box = $("current"), en = entry();
     if (kind() !== "correction" || !en) { box.classList.add("hidden"); return; }
     box.classList.remove("hidden");
-    if (!DATA) { box.textContent = "Loading the prosopography…"; return; }
-    if (!en.e) { box.innerHTML = `<span class="mono">№ ${String(en.id).padStart(4,"0")}</span> — no entry with this number.`; return; }
+    if (!DATA) { box.textContent = t("cur.loading"); return; }
+    if (!en.e) { box.innerHTML = `<span class="mono">№ ${String(en.id).padStart(4,"0")}</span> — ${t("cur.none")}`; return; }
     const e = en.e, esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     box.innerHTML = `<div><span class="mono">№ ${String(e.id).padStart(4,"0")}</span> <span class="nm">${esc(e.name)}</span></div>
-      <div>${[e.date, e.place].filter(Boolean).map(esc).join(" · ") || "<i>no date or place recorded</i>"}</div>
+      <div>${[e.date, e.place].filter(Boolean).map(esc).join(" · ") || `<i>${t("cur.nodate")}</i>`}</div>
       ${e.description ? `<div>${esc(e.description)}</div>` : ""}
       <div class="mono">${[e.ref1,e.ref2,e.ref3,e.ref4].filter(Boolean).map(esc).join("; ")}</div>`;
   }
 
   function title(){
     const k = kind(), en = entry();
-    if (k === "correction") return `Correction: № ${en ? String(en.id).padStart(4,"0") : "?"}${en && en.e ? " " + en.e.name : ""}`;
-    if (k === "new") return `Missing person: ${val("pName") || "?"}`;
-    if (k === "source") return "Source or reference";
-    return "General comment";
+    if (k === "correction") return `${t("t.correction")}: № ${en ? String(en.id).padStart(4,"0") : "?"}${en && en.e ? " " + en.e.name : ""}`;
+    if (k === "new") return `${t("t.new")}: ${val("pName") || "?"}`;
+    return t("t." + k);
   }
 
   function compose(){
     const k = kind(), en = entry(), L = [];
-    L.push("Visigothic Prosopography: suggestion", "");
-    L.push(`Type: ${KIND_LABEL[k]}`);
-    if (k === "correction") L.push(`Entry: ${en ? "№ " + String(en.id).padStart(4,"0") + (en.e ? " " + en.e.name : " (not found in the prosopography)") : "(no entry number given)"}`);
+    L.push(t("c.head"), "");
+    L.push(`${t("c.type")}: ${t("k." + k)}`);
+    if (k === "correction") L.push(`${t("c.entry")}: ${en ? "№ " + String(en.id).padStart(4,"0") + (en.e ? " " + en.e.name : t("c.notfound")) : t("c.noid")}`);
     if (k === "new") {
-      L.push(`Name: ${val("pName") || "(not given)"}`);
-      if (val("pDate")) L.push(`Date: ${val("pDate")}`);
-      if (val("pPlace")) L.push(`Place: ${val("pPlace")}`);
-      if (val("pRole")) L.push(`Role or office: ${val("pRole")}`);
+      L.push(`${t("c.name")}: ${val("pName") || t("c.notgiven")}`);
+      if (val("pDate")) L.push(`${t("c.date")}: ${val("pDate")}`);
+      if (val("pPlace")) L.push(`${t("c.place")}: ${val("pPlace")}`);
+      if (val("pRole")) L.push(`${t("c.role")}: ${val("pRole")}`);
     }
-    L.push("", `${DETAILS_LABEL[k]}:`, val("details") || "(empty)");
-    if (val("sources")) L.push("", "Sources:", val("sources"));
-    L.push("", `Contributor: ${val("contrib") || "anonymous"}`);
-    L.push(`Date submitted: ${new Date().toISOString().slice(0,10)}`);
+    L.push("", `${t("d." + k)}:`, val("details") || t("c.empty"));
+    if (val("sources")) L.push("", `${t("c.sources")}:`, val("sources"));
+    L.push("", `${t("c.contrib")}: ${val("contrib") || t("c.anon")}`);
+    L.push(`${t("c.submitted")}: ${new Date().toISOString().slice(0,10)}`);
+    L.push(`${t("c.lang")}: ${t("c.langval")}`);
     return L.join("\n");
   }
 
   function problems(){
     const k = kind(), p = [];
-    if (k === "correction") { const en = entry(); if (!en) p.push("Give the entry number."); else if (DATA && !en.e) p.push("There's no entry with that number."); }
-    if (k === "new" && !val("pName")) p.push("Give the person's name.");
-    if (!val("details")) p.push("Fill in the details.");
+    if (k === "correction") { const en = entry(); if (!en) p.push(t("p.entry")); else if (DATA && !en.e) p.push(t("p.noentry")); }
+    if (k === "new" && !val("pName")) p.push(t("p.name"));
+    if (!val("details")) p.push(t("p.details"));
     return p;
   }
 
@@ -317,13 +427,13 @@
     const useGz = gz && gz.length <= raw.length * 0.8;
     const body = useGz ? gz : raw;
     const head = enc.encode("onchain-text/1\n" +
-      `title: Visigothic Prosopography suggestion: ${title().replace(/[\r\n]+/g, " ")}\n` +
+      `title: ${t("pl.title")}: ${title().replace(/[\r\n]+/g, " ")}\n` +
       "content-type: text/plain; charset=utf-8\n" +
       `content-encoding: ${useGz ? "gzip" : "identity"}\n` +
       `sha256: ${await sha256(raw)}\n\n`);
     const payload = new Uint8Array(head.length + body.length);
     payload.set(head); payload.set(body, head.length);
-    return { payload, sha: await sha256(raw), encoding: useGz ? "gzip" : "plain text" };
+    return { payload, sha: await sha256(raw), encoding: useGz ? "gzip" : "plain" };
   }
   function opReturnScript(p){
     const n = p.length;
@@ -338,15 +448,15 @@
   function ghUrl(text){
     const slug = repoSlug(); if (!slug) return null;
     let body = text;
-    if (lastPayload && $("txid").value.trim().match(/^[0-9a-fA-F]{64}$/)) body += `\n\nBitcoin transaction: ${$("txid").value.trim().toLowerCase()}`;
+    if (lastPayload && $("txid").value.trim().match(/^[0-9a-fA-F]{64}$/)) body += `\n\n${t("gh.tx")}: ${$("txid").value.trim().toLowerCase()}`;
     if ($("inclPayload").checked && lastPayload) {
-      body += `\n\nSHA-256 of the text: ${lastPayload.sha}` +
-        `\n\n<details><summary>onchain-text/1 payload (${lastPayload.payload.length} bytes)</summary>\n\n\`\`\`\n${hex(lastPayload.payload)}\n\`\`\`\n</details>`;
+      body += `\n\n${t("gh.sha")}: ${lastPayload.sha}` +
+        `\n\n<details><summary>${t("gh.payload", {n: lastPayload.payload.length})}</summary>\n\n\`\`\`\n${hex(lastPayload.payload)}\n\`\`\`\n</details>`;
     }
     const q = new URLSearchParams({ template: ISSUE_TEMPLATE, title: title(), suggestion: body });
     let url = `https://github.com/${slug}/issues/new?${q}`;
     if (url.length > MAX_URL && $("inclPayload").checked) {           // drop the payload hex, keep the hash
-      const q2 = new URLSearchParams({ template: ISSUE_TEMPLATE, title: title(), suggestion: text + (lastPayload ? `\n\nSHA-256 of the text: ${lastPayload.sha}` : "") });
+      const q2 = new URLSearchParams({ template: ISSUE_TEMPLATE, title: title(), suggestion: text + (lastPayload ? `\n\n${t("gh.sha")}: ${lastPayload.sha}` : "") });
       url = `https://github.com/${slug}/issues/new?${q2}`;
     }
     return url.length > MAX_URL ? { url: `https://github.com/${slug}/issues/new?template=${ISSUE_TEMPLATE}&title=${encodeURIComponent(title())}`, long: true } : { url, long: false };
@@ -357,7 +467,7 @@
     const my = ++seq;
     const k = kind();
     document.querySelectorAll("[data-for]").forEach(el => el.classList.toggle("hidden", el.dataset.for !== k));
-    $("detailsLabel").textContent = DETAILS_LABEL[k];
+    $("detailsLabel").textContent = t("d." + k);
     showCurrent();
     const text = compose();
     $("preview").textContent = text;
@@ -373,10 +483,10 @@
     const gh = ok ? ghUrl(text) : null;
     const btn = $("ghBtn");
     if (!ok) { btn.setAttribute("aria-disabled","true"); btn.href = "#"; $("ghMsg").textContent = ""; }
-    else if (!gh) { btn.setAttribute("aria-disabled","true"); btn.href = "#"; $("ghMsg").textContent = "The GitHub link works once the site is published on GitHub Pages."; }
+    else if (!gh) { btn.setAttribute("aria-disabled","true"); btn.href = "#"; $("ghMsg").textContent = t("gh.notpages"); }
     else {
       btn.setAttribute("aria-disabled","false"); btn.href = gh.url;
-      $("ghMsg").textContent = gh.long ? "Your suggestion is too long to fill in automatically. It has been copied when you click; paste it into the issue." : "";
+      $("ghMsg").textContent = gh.long ? t("gh.long") : "";
       btn.dataset.long = gh.long ? "1" : "";
     }
   }
@@ -386,7 +496,7 @@
     const p = lastPayload.payload, s = opReturnScript(p), vs = vsize(s.length);
     const rate = Math.max(parseFloat($("feeRate").value) || 1, 0.1);
     $("sBytes").textContent = `${p.length.toLocaleString()} B`;
-    $("sEnc").textContent = lastPayload.encoding;
+    $("sEnc").textContent = t(lastPayload.encoding === "gzip" ? "enc.gzip" : "enc.plain");
     $("sVsize").textContent = `~${vs.toLocaleString()} vB`;
     $("sFee").textContent = `~${Math.ceil(vs * rate).toLocaleString()} sats`;
     $("hSha").value = lastPayload.sha;
@@ -395,11 +505,11 @@
     $("hCmds").value =
 `createrawtransaction "[]" "[{\\"data\\":\\"${hex(p)}\\"}]"
 
-fundrawtransaction <hex from step 1> "{\\"fee_rate\\":${rate}}"
+fundrawtransaction ${t("cmd.1")} "{\\"fee_rate\\":${rate}}"
 
-signrawtransactionwithwallet <hex from step 2>
+signrawtransactionwithwallet ${t("cmd.2")}
 
-sendrawtransaction <hex from step 3>`;
+sendrawtransaction ${t("cmd.3")}`;
   }
 
   $("form").addEventListener("input", refresh);
@@ -407,8 +517,8 @@ sendrawtransaction <hex from step 3>`;
   $("inclPayload").addEventListener("change", refresh);
   $("feeRate").addEventListener("input", showBtc);
   $("txid").addEventListener("input", () => {
-    const t = $("txid").value.trim();
-    $("txMsg").textContent = !t ? "" : /^[0-9a-fA-F]{64}$/.test(t) ? "Added to the GitHub issue." : "A transaction ID is 64 hexadecimal characters.";
+    const v = $("txid").value.trim();
+    $("txMsg").textContent = !v ? "" : /^[0-9a-fA-F]{64}$/.test(v) ? t("tx.ok") : t("tx.bad");
     refresh();
   });
   $("btcBtn").addEventListener("click", () => {
@@ -420,13 +530,14 @@ sendrawtransaction <hex from step 3>`;
     if ($("ghBtn").dataset.long) { try { await navigator.clipboard.writeText(compose()); } catch {} }
   });
   document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($(b.dataset.copy).value); b.textContent = "Copied"; }
-    catch { $(b.dataset.copy).select(); b.textContent = "Select ⌘C"; }
-    setTimeout(() => b.textContent = "Copy", 1500);
+    try { await navigator.clipboard.writeText($(b.dataset.copy).value); b.textContent = t("copied"); }
+    catch { $(b.dataset.copy).select(); b.textContent = t("select"); }
+    setTimeout(() => b.textContent = t("copy"), 1500);
   }));
 
   const pre = new URLSearchParams(location.search).get("id");
   if (pre && /^\d+$/.test(pre)) { $("entryId").value = pre; }
+  I18N.onChange(() => { refresh(); });
   refresh();
 })();
 </script>
