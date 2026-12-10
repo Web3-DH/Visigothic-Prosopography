@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossary · Visigothic Prosopography</title>
+<meta name="description" content="Abbreviations used in the Visigothic Prosopography: reference sigla and the initials of the contributors who wrote each entry.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --stone:#E4DECF; --stone-panel:#EDE8DC; --white-panel:#F7F4EC;
+    --ink:#262420; --ink-soft:#5C574C;
+    --verdigris:#5C7A6E; --verdigris-deep:#455F55;
+    --bronze:#9C7A4A; --rule:#B8AF98; --rule-soft:#D3CDBA;
+    --sienna:#A8562E;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--stone); color:var(--ink); font-family:'IBM Plex Sans',sans-serif; -webkit-font-smoothing:antialiased;}
+  a{color:var(--verdigris-deep);}
+  button,input{font:inherit; color:inherit;}
+  :focus-visible{outline:2px solid var(--verdigris); outline-offset:1px;}
+  header.site{padding:2.6rem 2.5rem 1.6rem; border-bottom:1px solid var(--rule);}
+  .eyebrow-row{display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; flex-wrap:wrap;}
+  h1{font-family:'Fraunces',serif; font-weight:500; font-size:clamp(2rem,4vw,2.9rem); margin:0; letter-spacing:-.01em;}
+  .subtitle{font-family:'Source Serif 4',serif; font-style:italic; color:var(--ink-soft); margin:.4rem 0 0; font-size:1.05rem;}
+  .head-right{display:flex; flex-direction:column; align-items:flex-end; gap:.9rem;}
+  .nav-row{display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; justify-content:flex-end;}
+  nav.tabs{display:flex; gap:1.4rem; flex-wrap:wrap;}
+  nav.tabs a{font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--ink-soft); text-decoration:none; padding-bottom:.3rem; border-bottom:2px solid transparent;}
+  nav.tabs a:hover{color:var(--ink);}
+  nav.tabs a[aria-current=page]{color:var(--verdigris-deep); border-bottom-color:var(--verdigris);}
+  .langswitch{display:flex; gap:.15rem; border:1px solid var(--rule); border-radius:2px; overflow:hidden;}
+  .langswitch button{background:var(--white-panel); border:none; padding:.2rem .5rem; font-size:.72rem; letter-spacing:.1em; font-weight:600; color:var(--ink-soft); cursor:pointer;}
+  .langswitch button[aria-pressed=true]{background:var(--verdigris); color:#fff;}
+  @media (max-width:600px){ .head-right{align-items:flex-start;} header.site{padding:2rem 1.2rem 1.2rem;} }
+  .es-banner{display:none; border-bottom:1px solid var(--rule); background:#F1E6DC; padding:.7rem 2.5rem; font-size:.88rem; line-height:1.5;}
+  html[lang=es] .es-banner{display:block;}
+
+  main{max-width:1000px; padding:2rem 2.5rem 3rem;}
+  @media (max-width:600px){ main{padding:1.5rem 1.2rem 2.5rem;} }
+  .intro{font-family:'Source Serif 4',serif; font-size:1.05rem; line-height:1.6; max-width:46rem; margin:0 0 1.4rem;}
+  .find{width:100%; max-width:26rem; border:1px solid var(--rule); background:var(--white-panel); padding:.55rem .7rem; border-radius:2px; font-size:.92rem;}
+  .jump{display:flex; gap:1.2rem; margin:1rem 0 0; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600;}
+  .jump a{text-decoration:none;}
+  h2{font-family:'Fraunces',serif; font-weight:500; font-size:1.5rem; margin:2.2rem 0 .3rem;}
+  h2 + p{margin:0 0 .9rem; color:var(--ink-soft); font-size:.88rem;}
+  table{width:100%; border-collapse:collapse; background:var(--white-panel); border:1px solid var(--rule-soft);}
+  th{text-align:left; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; padding:.55rem .8rem; border-bottom:1px solid var(--rule); background:var(--stone-panel);}
+  td{padding:.5rem .8rem; border-bottom:1px solid var(--rule-soft); vertical-align:top; font-size:.92rem;}
+  td.ab{font-family:'IBM Plex Mono',monospace; font-size:.84rem; white-space:nowrap; width:1%; color:var(--ink);}
+  td.ti{font-family:'Source Serif 4',serif; line-height:1.45;}
+  td.n{text-align:right; white-space:nowrap; width:1%; font-family:'IBM Plex Mono',monospace; font-size:.8rem;}
+  td.n a{text-decoration:none;}
+  tr[hidden]{display:none;}
+  a.lk{font-family:'IBM Plex Mono',monospace; font-size:.76rem; word-break:break-all;}
+  .none{color:var(--ink-soft); font-style:italic; padding:.6rem 0;}
+  footer.site{border-top:1px solid var(--rule); padding:1.4rem 2.5rem 2.2rem; font-size:.84rem; color:var(--ink-soft); line-height:1.6;}
+  .mono{font-family:'IBM Plex Mono',monospace; font-size:.82rem;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="eyebrow-row">
+    <div>
+      <h1 data-i18n="title">Visigothic Prosopography</h1>
+      <p class="subtitle" data-i18n="subtitle">Abbreviations used in the entries</p>
+    </div>
+    <div class="head-right">
+      <div class="nav-row">
+        <nav class="tabs" aria-label="Site" data-i18n-aria="nav.aria">
+          <a href="./" data-base="./" data-i18n="nav.pros">Prosopography</a>
+          <a href="glossary.html" data-base="glossary.html" aria-current="page" data-i18n="nav.gloss">Glossary</a>
+          <a href="contribute.html" data-base="contribute.html" data-i18n="nav.contrib">Contribute</a>
+        </nav>
+        <div class="langswitch" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="es-banner" role="note" lang="es"><b>Traducción no revisada.</b> Los textos de esta página son borradores traducidos del inglés. Los títulos de las obras se dan como figuran en la lista de fuentes.</div>
+
+<main>
+  <p class="intro" data-i18n="intro">Each entry cites its sources by abbreviation and records, in “entry by”, the initials of the contributor who wrote or checked it. This page lists both. The number beside each line is how many entries use it; click it to see them.</p>
+  <label for="find" class="mono" style="display:block;margin-bottom:.35rem;color:var(--ink-soft)" data-i18n="find">Search the glossary</label>
+  <input type="search" id="find" class="find" autocomplete="off">
+  <div class="jump"><a href="#refs" data-i18n="h.refs">References</a><a href="#people" data-i18n="h.people">Contributors</a><a href="#other" data-i18n="h.other">Other abbreviations</a></div>
+
+  <h2 id="refs" data-i18n="h.refs">References</h2>
+  <p data-i18n="p.refs">Sources and reference works, with the abbreviation used in the entries.</p>
+  <table><thead><tr><th data-i18n="th.ab">abbreviation</th><th data-i18n="th.ref">reference</th><th data-i18n="th.n">entries</th></tr></thead><tbody id="tRefs"></tbody></table>
+
+  <h2 id="people" data-i18n="h.people">Contributors</h2>
+  <p data-i18n="p.people">Initials in the “entry by” field of each entry.</p>
+  <table><thead><tr><th data-i18n="th.ab">abbreviation</th><th data-i18n="th.name">name</th><th data-i18n="th.n">entries</th></tr></thead><tbody id="tPeople"></tbody></table>
+
+  <h2 id="other" data-i18n="h.other">Other abbreviations</h2>
+  <p></p>
+  <table><thead><tr><th data-i18n="th.ab">abbreviation</th><th data-i18n="th.mean">meaning</th><th></th></tr></thead><tbody id="tOther"></tbody></table>
+  <p class="none" id="noHits" hidden data-i18n="none">Nothing in the glossary matches.</p>
+</main>
+
+<footer class="site">
+  <div><span data-i18n="foot.data">Glossary data:</span> <a href="glossary.json" class="mono">glossary.json</a></div>
+</footer>
+
+<script src="lang.js"></script>
+<script>
+(async () => {
+  const STR = {
+    "doc.title": {en:"Glossary · Visigothic Prosopography", es:"Glosario · Prosopografía visigoda"},
+    "title": {en:"Visigothic Prosopography", es:"Prosopografía visigoda"},
+    "subtitle": {en:"Abbreviations used in the entries", es:"Abreviaturas usadas en las entradas"},
+    "nav.aria": {en:"Site", es:"Sitio"}, "nav.pros": {en:"Prosopography", es:"Prosopografía"}, "nav.gloss": {en:"Glossary", es:"Glosario"}, "nav.contrib": {en:"Contribute", es:"Contribuir"},
+    "intro": {en:"Each entry cites its sources by abbreviation and records, in “entry by”, the initials of the contributor who wrote or checked it. This page lists both. The number beside each line is how many entries use it; click it to see them.",
+              es:"Cada entrada cita sus fuentes mediante abreviaturas y registra, en «entrada de», las iniciales del colaborador que la redactó o revisó. Esta página recoge ambas. El número junto a cada línea indica cuántas entradas la usan; haga clic en él para verlas."},
+    "find": {en:"Search the glossary", es:"Buscar en el glosario"},
+    "h.refs": {en:"References", es:"Referencias"}, "h.people": {en:"Contributors", es:"Colaboradores"}, "h.other": {en:"Other abbreviations", es:"Otras abreviaturas"},
+    "p.refs": {en:"Sources and reference works, with the abbreviation used in the entries.", es:"Fuentes y obras de referencia, con la abreviatura usada en las entradas."},
+    "p.people": {en:"Initials in the “entry by” field of each entry.", es:"Iniciales del campo «entrada de» de cada entrada."},
+    "th.ab": {en:"abbreviation", es:"abreviatura"}, "th.ref": {en:"reference", es:"referencia"}, "th.name": {en:"name", es:"nombre"},
+    "th.mean": {en:"meaning", es:"significado"}, "th.n": {en:"entries", es:"entradas"},
+    "none": {en:"Nothing in the glossary matches.", es:"Nada en el glosario coincide."},
+    "foot.data": {en:"Glossary data:", es:"Datos del glosario:"},
+    "fail": {en:"The glossary could not be loaded. View it on the website, or run python3 -m http.server in this folder.", es:"No se pudo cargar el glosario. Consúltelo en el sitio web o ejecute python3 -m http.server en esta carpeta."},
+    "OG": {en:"Ostrogoth", es:"ostrogodo"}, "VG": {en:"Visigoth", es:"visigodo"},
+  };
+  I18N.init(STR);
+  const t = I18N.t, $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let G;
+  try { G = await (await fetch('glossary.json')).json(); } catch (e) { $('tRefs').innerHTML = `<tr><td colspan="3">${t('fail')}</td></tr>`; return; }
+  const count = (n, q) => n ? `<a href="${I18N.link('./', {q})}">${n}</a>` : '—';
+  function draw(){
+    $('tRefs').innerHTML = G.references.map(g => `<tr data-k="${esc((g.abbr + ' ' + g.title + ' ' + (g.links || []).join(' ')).toLowerCase())}"><td class="ab">${esc(g.abbr)}</td><td class="ti">${esc(g.title)}${(g.links || []).map(u => `<br><a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\//, '').replace(/\/$/, ''))}</a>`).join('')}</td><td class="n">${count(g.entries, g.abbr)}</td></tr>`).join('');
+    $('tPeople').innerHTML = G.contributors.map(g => `<tr data-k="${esc((g.abbr + ' ' + g.name).toLowerCase())}"><td class="ab">${esc(g.abbr)}</td><td class="ti">${esc(g.name)}</td><td class="n">${count(g.entries, g.abbr)}</td></tr>`).join('');
+    $('tOther').innerHTML = G.other.map(g => `<tr data-k="${esc((g.abbr + ' ' + g.name).toLowerCase())}"><td class="ab">${esc(g.abbr)}</td><td class="ti">${esc(STR[g.abbr] ? t(g.abbr) : g.name)}</td><td></td></tr>`).join('');
+    filter();
+  }
+  function filter(){
+    const q = $('find').value.trim().toLowerCase(); let hits = 0;
+    document.querySelectorAll('tbody tr[data-k]').forEach(tr => { const on = !q || tr.dataset.k.includes(q); tr.hidden = !on; hits += on; });
+    $('noHits').hidden = hits > 0;
+  }
+  $('find').addEventListener('input', filter);
+  I18N.onChange(draw);
+  draw();
+})();
+</script>
+</body>
+</html>

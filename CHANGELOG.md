@@ -1,5 +1,88 @@
 # Changelog
 
+## v1.3 (December 2026)
+
+A Glossary page, corrections to the data, and a note on the project.
+
+### Data corrections
+
+`data.json` (1,419 entries) has 59 corrected values; no entry is added, removed or renumbered.
+
+- **0001:** REF 1 `Cong Hisp 79` → `Cont Hisp 79`.
+- **0046:** REF 3 `CMPros6` → `GMPros 6`.
+- **1388:** REF 3 `GPros 167` → `GMPros 167`.
+- **1105:** AUTH `Fz` → `FZ`.
+- **0476:** AUTH `MJK; JMJ` → `MJK, JMJ`.
+- **Council references:** 54 references rewritten to the form `1 Toledo [place in the record], CCH 4`, with the CCH volume (vol. 4 to II Toledo, vol. 5 for III–X Toledo, vol. 6 from XI Toledo):
+
+| Entry | Field | Before | After |
+|---|---|---|---|
+| 0022 | REF 1 | `CCH Toledo XII & XIII` | `12 Toledo, CCH 6; 13 Toledo, CCH 6` |
+| 0023 | REF 1 | `CCH Toledo VIII` | `8 Toledo, CCH 5` |
+| 0038 | REF 1 | `CCH Toledo III` | `3 Toledo, CCH 5` |
+| 0039 | REF 1 | `CCH Toledo VIII` | `8 Toledo, CCH 5` |
+| 0040 | REF 1 | `CCH Toledo XVI` | `16 Toledo, CCH 6` |
+| 0046 | REF 1 | `CCH Toledo III` | `3 Toledo, CCH 5` |
+| 0067 | REF 1 | `CCH Toledo XIII` | `13 Toledo, CCH 6` |
+| 0123 | REF 1 | `CCH Toledo XVI` | `16 Toledo, CCH 6` |
+| 0144 | REF 1 | `CCH Toledo XIII` | `13 Toledo, CCH 6` |
+| 0171 | REF 1 | `CCH Toledo VIII` | `8 Toledo, CCH 5` |
+| 0179 | REF 1 | `CCH Toledo XII, XIII` | `12 Toledo, CCH 6; 13 Toledo, CCH 6` |
+| 0188 | REF 1 | `CCH Toledo XIII, XV, XVI` | `13 Toledo, CCH 6; 15 Toledo, CCH 6; 16 Toledo, CCH 6` |
+| 0194 | REF 1 | `CCH Toledo I` | `1 Toledo, CCH 4` |
+| 0219 | REF 1 | `CCH Toledo VIII` | `8 Toledo, CCH 5` |
+| 0244 | REF 1 | `CCH Toledo XVI` | `16 Toledo, CCH 6` |
+| 0278 | REF 1 | `CCG Zaragoza` | `1 Zaragoza, CCH 4, 291–97` |
+| 0295 | REF 1 | `CCH Zaragoza` | `1 Zaragoza, CCH 4, 291–97` |
+| 0313 | REF 1 | `CCH Toledo XIII, XV` | `13 Toledo, CCH 6; 15 Toledo, CCH 6` |
+| 0325 | REF 1 | `CCH Toledo I` | `1 Toledo, CCH 4` |
+| 0342 | REF 1 | `CCH Toledo VIII` | `8 Toledo, CCH 5` |
+| 0350 | REF 1 | `XVI Toledo signatures` | `16 Toledo [signatures], CCH 6` |
+| 0352 | REF 1 | `XVI Toledo signatures` | `16 Toledo [signatures], CCH 6` |
+| 0387 | REF 1 | `XV Toledo subscriptions` | `15 Toledo [subscriptions], CCH 6` |
+| 0387 | REF 2 | `XVI subscriptions` | `16 Toledo [subscriptions], CCH 6` |
+| 0389 | REF 1 | `XIII Toledo subscriptions` | `13 Toledo [subscriptions], CCH 6` |
+| 0391 | REF 1 | `XII Toledo subscriptions` | `12 Toledo [subscriptions], CCH 6` |
+| 0401 | REF 1 | `III Toledo subscriptions` | `3 Toledo [subscriptions], CCH 5` |
+| 0402 | REF 1 | `VIII Toledo subscriptions` | `8 Toledo [subscriptions], CCH 5` |
+| 0403 | REF 1 | `XVI Toledo subscriptions` | `16 Toledo [subscriptions], CCH 6` |
+| 0426 | REF 1 | `IX Toledo subscriptions` | `9 Toledo [subscriptions], CCH 5` |
+| 0463 | REF 1 | `VIII Toledo subscriptions` | `8 Toledo [subscriptions], CCH 5` |
+| 0471 | REF 1 | `VIII Toledo subscriptions` | `8 Toledo [subscriptions], CCH 5` |
+| 0515 | REF 1 | `III Toledo subscriptions` | `3 Toledo [subscriptions], CCH 5` |
+| 0537 | REF 1 | `XVI Toledo` | `16 Toledo, CCH 6` |
+| 0541 | REF 1 | `VIII Toledo subscriptions` | `8 Toledo [subscriptions], CCH 5` |
+| 0586 | REF 1 | `XIII Toledo subscriptions` | `13 Toledo [subscriptions], CCH 6` |
+| 0586 | REF 2 | `XV Toledo subscriptions` | `15 Toledo [subscriptions], CCH 6` |
+| 0628 | REF 1 | `III Toledo subscriptions` | `3 Toledo [subscriptions], CCH 5` |
+| 0637 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0641 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0681 | REF 1 | `CCH Toledo (516)` | `Tarragona (516), CCH 4` |
+| 0700 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0706 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0741 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0743 | REF 3 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0756 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0764 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0772 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0819 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0838 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0936 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0954 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0965 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+| 0967 | REF 1 | `CCH Toledo 1` | `1 Toledo, CCH 4` |
+
+### Glossary
+
+- **New page:** `glossary.html`, under a new Glossary tab, lists the reference abbreviations with their full references and links (from the workbook's Sources tab) and the contributors' initials (from the Legend tab). Each line gives the number of entries that use it, linked to those entries. The data is in `glossary.json`.
+- **In each entry:** hovering over a reference shows its full reference from the glossary, and "entry by" gives the contributor's name after the initials.
+
+### Site
+
+- **Open-source note:** the left column of the Prosopography page says that the Visigothic Prosopography is a free, unfunded and fully open-source project, links to the repository, `data.json`, `translations/es.json` and the Glossary, and names the maintainers: Dr. Javier Martínez Jiménez, Dr. Michael J. Kelly and Jessica Haynes.
+- **README:** names the project's maintainers and contributors directly under the subtitle, and thanks Luis A. García Moreno and Purificación Ubric Rabaneda for the use of their prosopographies' data.
+- **Links:** `index.html?id=<id>` opens that entry, and `index.html?q=<text>` opens the list searched for that text.
+
 ## v1.2 (December 2026)
 
 Spanish edition of the site. The data (`data.json`, 1,419 entries) is unchanged from v1.0 and v1.1.

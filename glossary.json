@@ -1,0 +1,571 @@
+{
+ "title": "Visigothic Prosopography: glossary",
+ "source_file": "Visigothic_Prosopography_master_with_Materials.xlsx",
+ "references": [
+  {
+   "abbr": "AEspA, 20 (68)",
+   "title": "Anillos Visigodos (Archivo Español de Arqueología)",
+   "entries": 3
+  },
+  {
+   "abbr": "al-Hakam",
+   "title": "Ibn 'Abd al-Hakam, Futūḥ mișr wa'l maghrab wa'l andalus",
+   "entries": 1
+  },
+  {
+   "abbr": "al-Q",
+   "title": "The History of the Conquest of Al-Andulus by Ibn al Qútiyya",
+   "entries": 9
+  },
+  {
+   "abbr": "Aug. Ep.",
+   "title": "Augustine, Epistulae",
+   "entries": 10
+  },
+  {
+   "abbr": "Avitus",
+   "title": "Avitus of Braga. Vanderlinden, S. \"Revelatio Sancti Stephani (BHL 7850–6).\" Revue des études byzantines 4 (1946): 178–217.",
+   "links": [
+    "https://www.persee.fr/doc/rebyz_0766-5598_1946_num_4_1_937"
+   ],
+   "entries": 1
+  },
+  {
+   "abbr": "Bach.",
+   "title": "Bachiarius, liber de fide",
+   "entries": 0
+  },
+  {
+   "abbr": "BedeC",
+   "title": "Bede, Chronica maiora",
+   "entries": 3
+  },
+  {
+   "abbr": "Bicl",
+   "title": "John of Biclar, Chronica",
+   "entries": 28
+  },
+  {
+   "abbr": "Brau",
+   "title": "Braulius, Life of Saint Emilian",
+   "entries": 0
+  },
+  {
+   "abbr": "BrauEpist",
+   "title": "Braulius of Zaragoza, Epistulae (Miguel Franco edition)",
+   "entries": 30
+  },
+  {
+   "abbr": "CArSer",
+   "title": "Caesarii Arelatensis Sermones",
+   "entries": 0
+  },
+  {
+   "abbr": "CCH",
+   "title": "Martínez Díez, Gonzalo, and Félix Rodríguez, eds. La colección canónica Hispana. 6 vols. in 7. Monumenta Hispaniae Sacra, Serie Canónica 1–6. Consejo Superior de Investigaciones Científicas, Instituto Enrique Flórez, 1966–2002. Vol. 1, Estudio, by Gonzalo Martínez Díez (1966); Vol. 2, pts. 1–2, Colecciones derivadas, by Gonzalo Martínez Díez (1976); Vol. 3, Concilios griegos y africanos, edited by Gonzalo Martínez Díez and Félix Rodríguez (1982); Vol. 4, Concilios galos; Concilios hispanos: Primera parte, edited by Gonzalo Martínez Díez and Félix Rodríguez (1984); Vol. 5, Concilios hispanos: Segunda parte, edited by Gonzalo Martínez Díez and Félix Rodríguez (1992); Vol. 6, Concilios hispánicos: Tercera parte, edited by Gonzalo Martínez Díez and Félix Rodríguez (2002). Council references take the form: 1 Toledo [place in the record, e.g. canon or signatures], CCH 4 (and/or Vives).",
+   "links": [
+    "https://www.google.com/search?kgmid=%2Fg%2F11b60s4p0c&q=La+colecci%C3%B3n+can%C3%B3nica+Hispana",
+    "https://www.google.com/search?kgmid=%2Fg%2F120l2rgz&q=for+the+cch+create+a+biblio+entry+covering+all+volumes+gonzalo+mart%C3%ADnez+d%C3%ADez",
+    "https://www.google.com/search?kgmid=%2Fg%2F11fzz2_psd&q=Concilios+hispanos%3A+Segunda+parte"
+   ],
+   "entries": 62
+  },
+  {
+   "abbr": "CCSL",
+   "title": "Corpus Christianorum Series Latina. Turnhout: Brepols, 1953",
+   "links": [
+    "https://www.brepols.net/series/CCSL"
+   ],
+   "entries": 0
+  },
+  {
+   "abbr": "CG451",
+   "title": "Chronica Gallica 452, MGH Mommsen AA I",
+   "entries": 0
+  },
+  {
+   "abbr": "CG511",
+   "title": "Chronica Gallica 511, MGH Mommsen AA I",
+   "entries": 3
+  },
+  {
+   "abbr": "CIB",
+   "title": "Corpus de Inscripciones Baleáricas anteriores a la conquista árabe",
+   "entries": 2
+  },
+  {
+   "abbr": "CIL",
+   "title": "Corpus Inscriptionum Latinarum",
+   "links": [
+    "https://cil.bbaw.de/en/"
+   ],
+   "entries": 47
+  },
+  {
+   "abbr": "CILA",
+   "title": "Corpus de Inscripciones Latinas de Andalucía. González Fernández, Julián, ed. Corpus de inscripciones latinas de Andalucía. 4 vols. in 8. Consejería de Cultura de la Junta de Andalucía, Dirección General de Bienes Culturales, 1989–200",
+   "entries": 1
+  },
+  {
+   "abbr": "CNV",
+   "title": "Corpus Nummorum Visigothorum (Monteoliva, et al. 2006)",
+   "entries": 22
+  },
+  {
+   "abbr": "Cont Byz",
+   "title": "Continuatio Byzantina Arabica (Chron 741) (Mommsen, MGH edition)",
+   "entries": 6
+  },
+  {
+   "abbr": "Cont Hisp",
+   "title": "Continuatio Hispanica (Chron. 754) (Mommsen, MGH edition)",
+   "entries": 57
+  },
+  {
+   "abbr": "CRV",
+   "title": "Chronica Regum Visigothorum (Mommsen, MGH AA III, 461-469 [1898])",
+   "entries": 14
+  },
+  {
+   "abbr": "CSEL",
+   "title": "Corpus Scriptorum Ecclesiasticorum Latinorum",
+   "links": [
+    "https://csel.at/en/hilfsmittel/edenda/"
+   ],
+   "entries": 0
+  },
+  {
+   "abbr": "CZ",
+   "title": "Chronica Caesaraugusta a 541, Mommsen MGH AA II, 221-223",
+   "entries": 8
+  },
+  {
+   "abbr": "DHGE",
+   "title": "Dictionnaire d’histoire et de géographie ecclésiastiques",
+   "links": [
+    "https://www.rhe.news/about-us/the-dhge"
+   ],
+   "entries": 1
+  },
+  {
+   "abbr": "DLH",
+   "title": "Gregory of Tours, Decem Libri Historiarum",
+   "entries": 22
+  },
+  {
+   "abbr": "DoG",
+   "title": "Isidore, De Origine Gothorum, Historia Vandalorum, Suevorum (Alonso edition, 1975)",
+   "entries": 29
+  },
+  {
+   "abbr": "DVI Ild",
+   "title": "Ildefonsus, De Viris Illustribus (Carmen Codoñer)",
+   "entries": 19
+  },
+  {
+   "abbr": "DVI Is",
+   "title": "Isidore, De Viris Illustribus (Carmen Codoñer)",
+   "entries": 13
+  },
+  {
+   "abbr": "EIMPV",
+   "title": "Estelas e inscripciones medievales del País Vasco",
+   "entries": 12
+  },
+  {
+   "abbr": "Emil.",
+   "title": "Codex Emilianensis (Escorial D. I, 1)",
+   "entries": 5
+  },
+  {
+   "abbr": "Ep Austr",
+   "title": "Epistulae Austrasiacae (=MGH Epp 3.III)",
+   "entries": 1
+  },
+  {
+   "abbr": "Ep Ov",
+   "title": "Epitome Ovetensis / Chronicon Albendense (Codex Vigilanus) (Mommsen, MGH AA)",
+   "entries": 1
+  },
+  {
+   "abbr": "Ep Wis",
+   "title": "Epistulae Wisigothicae (=MGH Epp 3.IX)",
+   "entries": 20
+  },
+  {
+   "abbr": "Ep.Sev.",
+   "title": "Epistola Seueri episcopi de conuersione iudeorrum apud Minoricam insulam meritis sancti Stephani facta",
+   "entries": 1
+  },
+  {
+   "abbr": "Episc.",
+   "title": "Episcopology in the Codex Emilianensis (Escorial D. 1.1)",
+   "entries": 1
+  },
+  {
+   "abbr": "Felix.Ep",
+   "title": "Felix, Epistolae",
+   "entries": 1
+  },
+  {
+   "abbr": "Fred",
+   "title": "Fredegar, Chronica, Book 6 (MGH Book 4)",
+   "entries": 22
+  },
+  {
+   "abbr": "FVI",
+   "title": "Felix, Vita Iuliani (Vita sancti Juliani Toletani episcopi, CCSL 115B, ed. Valeriano Yarza Urquiola, 9-14 [Turnhout: Brepols, 2014])",
+   "entries": 0
+  },
+  {
+   "abbr": "Gen. de vir.",
+   "title": "Gennadius of Massilia, De Viris Illustribus",
+   "entries": 2
+  },
+  {
+   "abbr": "GMPros",
+   "title": "García Moreno, Luis A. Prosopografía del reino visigodo de Toledo. Acta Salmanticensia, Filosofía y Letras 77. Universidad de Salamanca, 1974.",
+   "entries": 119
+  },
+  {
+   "abbr": "GregDialog",
+   "title": "Gregory the Great, Dialogues",
+   "entries": 0
+  },
+  {
+   "abbr": "GregMiJ",
+   "title": "Gregory the Great, Moralia in Job",
+   "entries": 0
+  },
+  {
+   "abbr": "HEp",
+   "title": "Hispania Epigrafica",
+   "entries": 8
+  },
+  {
+   "abbr": "Hier.",
+   "title": "Jerome, De viris illustribus. Latin critical edition: Jerome, De viris illustribus, ed. and trans. Aldo Ceresa-Gastaldo, Biblioteca Patristica 12 (Nardini Editore, 1988). English translation: Jerome. Saint Jerome: On Illustrious Men. Translated by Thomas P. Halton. The Fathers of the Church 100. Catholic University of America Press, 1999.",
+   "entries": 1
+  },
+  {
+   "abbr": "Hil. Ep.",
+   "title": "Hilarius, Epistulae",
+   "entries": 5
+  },
+  {
+   "abbr": "HWR",
+   "title": "Julian, Historia Wambae Regis",
+   "entries": 34
+  },
+  {
+   "abbr": "Hyd.",
+   "title": "Hydatius, Chronicles. Latin edition: Hydatius. Continuatio chronicorum Hieronymianorum ad a. CCCCLXVIII. In Chronica minora saec. IV. V. VI. VII., vol. 2, edited by Theodor Mommsen, 1–36. Monumenta Germaniae Historica, Auctores Antiquissimi 11. Berlin: Weidmann, 1894. English translation: Hydatius. The Chronicle of Hydatius and the Consularia Constantinopolitana: Two Contemporary Accounts of the Final Years of the Roman Empire. Edited and translated by R. W. Burgess. Oxford: Clarendon Press, 1993.",
+   "entries": 1
+  },
+  {
+   "abbr": "Hydat",
+   "title": "Hydatius, Chronica subita",
+   "entries": 67
+  },
+  {
+   "abbr": "ICERV",
+   "title": "Inscripciones Cristianas de la España Romana y Visigoda, Vives",
+   "entries": 360
+  },
+  {
+   "abbr": "ICGA8",
+   "title": "Inscriptions Chretiennes de la Gaul anterieures au siecle VIII",
+   "entries": 0
+  },
+  {
+   "abbr": "ICM",
+   "title": "Inscripciones Cristianas de Mérida",
+   "entries": 54
+  },
+  {
+   "abbr": "IEPP",
+   "title": "Julian of Toledo, Incipit Epistola Pauli Perfidi",
+   "entries": 1
+  },
+  {
+   "abbr": "IGEP",
+   "title": "Inscripciones Griegas de España y Portugal",
+   "entries": 39
+  },
+  {
+   "abbr": "IHC",
+   "title": "Inscriptiones Hispanae Christianae",
+   "entries": 99
+  },
+  {
+   "abbr": "Inn. Ep.",
+   "title": "Pope Innocent, Epistulae",
+   "entries": 5
+  },
+  {
+   "abbr": "IRC",
+   "title": "Inscripciones Romanas de Cataluña",
+   "entries": 2
+  },
+  {
+   "abbr": "IRPV",
+   "title": "Inscripciones Romanas del Pais Valenciano",
+   "entries": 1
+  },
+  {
+   "abbr": "Is Chr",
+   "title": "Isidore, Chronica Maiora",
+   "entries": 1
+  },
+  {
+   "abbr": "ITPP",
+   "title": "Julian of Toledo, Iudicium in tyrannorum perfidiam promulgatum",
+   "entries": 53
+  },
+  {
+   "abbr": "Jer. Ep.",
+   "title": "Jerome, Epistulae",
+   "entries": 1
+  },
+  {
+   "abbr": "JordGet",
+   "title": "Jordanes, Getica",
+   "entries": 7
+  },
+  {
+   "abbr": "LeoMag.Ep.",
+   "title": "Leo the Great, Epistles",
+   "entries": 2
+  },
+  {
+   "abbr": "LGM",
+   "title": "Gregory of Tours, Liber Gloriae Martyrum",
+   "entries": 6
+  },
+  {
+   "abbr": "LI",
+   "title": "Liber Iudiciorum (Lex Visigothorum)",
+   "entries": 1
+  },
+  {
+   "abbr": "Oly",
+   "title": "Olympiodorus",
+   "entries": 1
+  },
+  {
+   "abbr": "Oros.",
+   "title": "Orosius, commentaries",
+   "entries": 1
+  },
+  {
+   "abbr": "Paul",
+   "title": "Paul the Deacon, Historia Langobardorum",
+   "entries": 9
+  },
+  {
+   "abbr": "Piz",
+   "title": "Las Pizarras Visigodas (Velázquez Soriano 2005)",
+   "entries": 256
+  },
+  {
+   "abbr": "PL",
+   "title": "Patrologia Latina",
+   "links": [
+    "https://patristica.net/latina/"
+   ],
+   "entries": 3
+  },
+  {
+   "abbr": "PLRE",
+   "title": "Prosopography of the Later Roman Empire, by A. H. M. Jones and J. R. Martindale (Cambridge, 1971)",
+   "links": [
+    "https://www.google.com/search?kgmid=%2Fm%2F08bbct&q=Prosopography+of+the+Later+Roman+Empire",
+    "https://archive.org/details/plre-01-260-395/PLRE01_260-395/"
+   ],
+   "entries": 1
+  },
+  {
+   "abbr": "Procop",
+   "title": "Procopius, De Bello Gothico",
+   "entries": 3
+  },
+  {
+   "abbr": "ProcopSH",
+   "title": "Procopius, Secret History",
+   "entries": 1
+  },
+  {
+   "abbr": "PrOmy",
+   "title": "Los precintos de la conquista omeya y la formación de al-Andalus/ Senac & Ibrahim 2017",
+   "entries": 4
+  },
+  {
+   "abbr": "Prosper",
+   "title": "Prosper, Epit.Chron., a.412, MGH aa IX, Chronica minora I, 466",
+   "entries": 2
+  },
+  {
+   "abbr": "Prud.",
+   "title": "Prudentius. Aurelii Prudentii Clementis Carmina. Edited by Maurice P. Cunningham. Corpus Christianorum Series Latina 126. Brepols, 1966; and Prudentius. Vol. 2, Against Symmachus 2. Crowns of Martyrdom. Scenes from History. Epilogue (Loeb Classical Library 398).",
+   "links": [
+    "https://www.loebclassics.com/display/LCL398/1953/volume.xml"
+   ],
+   "entries": 1
+  },
+  {
+   "abbr": "PUR",
+   "title": "Ubric Rabaneda, Purificación. \"Anexo prosopográfico.\" In La Iglesia y los Estados bárbaros en la Hispania del siglo V (409–507), 559–719. PhD diss., Universidad de Granada, 2003.",
+   "links": [
+    "http://hdl.handle.net/10481/4589"
+   ],
+   "entries": 330
+  },
+  {
+   "abbr": "RegEpist",
+   "title": "Gregory the Great, Registrum Epistolarum",
+   "entries": 4
+  },
+  {
+   "abbr": "RICG",
+   "title": "Recueil d'Inscriptions Chretienes de la Gaule",
+   "entries": 1
+  },
+  {
+   "abbr": "Rotensis",
+   "title": "Chronica Rotensis (Chronicle of Alfonso III - Roda Codex: edn. Gil Fernández, et al. [1985])",
+   "entries": 21
+  },
+  {
+   "abbr": "Rur. Ep.",
+   "title": "Ruricius, Epistolae",
+   "entries": 1
+  },
+  {
+   "abbr": "SidAp",
+   "title": "Sidonius Apollinaris",
+   "entries": 1
+  },
+  {
+   "abbr": "Simpl.Ep.",
+   "title": "Simplicius, Epistolae",
+   "entries": 1
+  },
+  {
+   "abbr": "Soz HE",
+   "title": "Sozomenus, Historia Ecclesiastica",
+   "entries": 1
+  },
+  {
+   "abbr": "Taio",
+   "title": "Taionis Caesaraugustensis Episcopi Sententiarum = PL 80 col. 727",
+   "entries": 1
+  },
+  {
+   "abbr": "Tor.Ep.",
+   "title": "Toribius, Epistula ad Idacium et Ceponium",
+   "entries": 3
+  },
+  {
+   "abbr": "ValOrd",
+   "title": "Valerius of Bierzo, Ordo Querimoniae",
+   "entries": 1
+  },
+  {
+   "abbr": "Var",
+   "title": "Cassiodorus, Variae",
+   "entries": 7
+  },
+  {
+   "abbr": "VCA",
+   "title": "Vita Caesarii Arelatensis",
+   "entries": 0
+  },
+  {
+   "abbr": "Ven. Fort.",
+   "title": "Fortunatus, Venantius. Poems. Edited and translated by Michael Roberts. Dumbarton Oaks Medieval Library 46. Cambridge, MA: Harvard University Press, 2017.",
+   "entries": 1
+  },
+  {
+   "abbr": "VFB",
+   "title": "Valerius of Bierzo, Vita Fructuosi Bracarensis",
+   "entries": 11
+  },
+  {
+   "abbr": "Vives",
+   "title": "Vives, José, ed. Concilios visigóticos e hispano-romanos. With the collaboration of Tomás Marín Martínez and Gonzalo Martínez Díez. España Cristiana, Textos 1. Consejo Superior de Investigaciones Científicas, Instituto Enrique Flórez, 1963.",
+   "entries": 0
+  },
+  {
+   "abbr": "Vizcaino",
+   "title": "La presencia bizantina en hispania, Jaime Vizcaino 2009",
+   "entries": 18
+  },
+  {
+   "abbr": "VSA",
+   "title": "Braulio of Zaragoza, Vita Scti Aemiliani",
+   "entries": 27
+  },
+  {
+   "abbr": "VSD",
+   "title": "Sisebut, Vita Scti Desiderii",
+   "entries": 1
+  },
+  {
+   "abbr": "VSPE",
+   "title": "Vitas sanctorum patrum Emeretensium. Maya Sánchez, Antonio, ed. Vitas sanctorum patrum Emeretensium. Corpus Christianorum Series Latina 116. Brepols, 1992.",
+   "entries": 21
+  },
+  {
+   "abbr": "VV",
+   "title": "Victor Vitensis, Notitia provinciarum et civitum Africae: MonGermHist., AA III I, 71",
+   "entries": 3
+  }
+ ],
+ "contributors": [
+  {
+   "abbr": "JMJ",
+   "name": "Javier Martínez Jiménez",
+   "entries": 982
+  },
+  {
+   "abbr": "MJK",
+   "name": "Michael J. Kelly",
+   "entries": 81
+  },
+  {
+   "abbr": "FCR",
+   "name": "Fernando C. Ruchesi",
+   "entries": 59
+  },
+  {
+   "abbr": "FZ",
+   "name": "Fabian Zuk",
+   "entries": 67
+  },
+  {
+   "abbr": "SO",
+   "name": "Sabrina Orlowski",
+   "entries": 134
+  },
+  {
+   "abbr": "RJM",
+   "name": "Reed Johnston Morgan",
+   "entries": 86
+  },
+  {
+   "abbr": "JH",
+   "name": "Jessica Haynes",
+   "entries": 26
+  }
+ ],
+ "other": [
+  {
+   "abbr": "OG",
+   "name": "Ostrogoth"
+  },
+  {
+   "abbr": "VG",
+   "name": "Visigoth"
+  }
+ ]
+}

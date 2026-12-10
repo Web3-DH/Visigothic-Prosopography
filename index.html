@@ -51,6 +51,9 @@
   @media (max-width:860px){ .layout{grid-template-columns:1fr;} .filters{border-right:none; border-bottom:1px solid var(--rule);} }
 
   .filters{padding:1.6rem 1.5rem; border-right:1px solid var(--rule); background:var(--stone-panel);}
+  .about{margin-top:1.6rem; padding-top:1.1rem; border-top:1px solid var(--rule); font-size:.8rem; line-height:1.55; color:var(--ink-soft);}
+  .about p{margin:0 0 .5rem;} .about ul{list-style:none; margin:.3rem 0 0; padding:0;} .about li{margin:.2rem 0;}
+  .about a{color:var(--verdigris-deep); word-break:break-word;} .about .maint{margin-top:.8rem;}
   .filter-group{margin-bottom:1.6rem;}
   .filter-label{display:flex; justify-content:space-between; align-items:center;
     font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:.55rem;}
@@ -104,6 +107,7 @@
   dl.facts{display:grid; grid-template-columns:9rem 1fr; gap:.35rem 1rem; margin:0; font-size:.88rem;}
   dl.facts dt{color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; font-size:.7rem; font-weight:600; padding-top:.15rem;}
   dl.facts dd{margin:0; display:flex; align-items:center; gap:.45rem; flex-wrap:wrap;}
+  .auth-name{font-family:'Source Serif 4',serif; color:var(--ink-soft); margin-left:.3rem;}
   .sigla{font-family:'IBM Plex Mono',monospace; font-size:.82rem; background:var(--white-panel);
     border:1px solid var(--rule-soft); padding:.05rem .4rem; border-radius:2px;}
   .evidence{font-size:.78rem; color:var(--ink-soft); font-style:italic;}
@@ -127,6 +131,7 @@
       <div class="nav-row">
         <nav class="tabs" aria-label="Site" data-i18n-aria="nav.aria">
           <a href="./" data-base="./" aria-current="page" data-i18n="nav.pros">Prosopography</a>
+          <a href="glossary.html" data-base="glossary.html" data-i18n="nav.gloss">Glossary</a>
           <a href="contribute.html" data-base="contribute.html" data-i18n="nav.contrib">Contribute</a>
         </nav>
         <div class="langswitch" role="group" aria-label="Language / Idioma">
@@ -181,6 +186,17 @@
       <span><span class="status-dot high"></span><span data-i18n="conf.high">stated in source</span></span>
       <span><span class="status-dot low"></span><span data-i18n="conf.low">inferred / guess</span></span>
       <span><span class="status-dot none"></span><span data-i18n="conf.none">no evidence</span></span>
+    </div>
+
+    <div class="about">
+      <p data-i18n="about.free">The Visigothic Prosopography is a free, unfunded and fully open-source project.</p>
+      <p><span data-i18n="about.repo">Repository:</span> <a href="https://github.com/Web3-DH/Visigothic-Prosopography" class="mono">github.com/Web3-DH/Visigothic-Prosopography</a></p>
+      <ul>
+        <li><a href="data.json" class="mono">data.json</a> <span id="aboutN"></span></li>
+        <li><a href="translations/es.json" class="mono">translations/es.json</a> <span data-i18n="about.es">Spanish translations</span></li>
+        <li><a href="glossary.html" data-base="glossary.html" data-i18n="about.gloss">Abbreviations: see the Glossary</a></li>
+      </ul>
+      <p class="maint" data-i18n="about.maint">This project is maintained by Dr. Javier Martínez Jiménez, Dr. Michael J. Kelly, and Jessica Haynes.</p>
     </div>
   </aside>
 
@@ -258,6 +274,13 @@
     "tr.stale": {en:"English updated since translation; showing English", es:"El inglés ha cambiado desde la traducción; se muestra el inglés"},
     "tr.showEn": {en:"show English original", es:"ver el original en inglés"},
     "tr.showEs": {en:"show Spanish translation", es:"ver la traducción al español"},
+    "about.free": {en:"The Visigothic Prosopography is a free, unfunded and fully open-source project.", es:"La Prosopografía visigoda es un proyecto gratuito, sin financiación y totalmente de código abierto."},
+    "about.maint": {en:"This project is maintained by Dr. Javier Martínez Jiménez, Dr. Michael J. Kelly, and Jessica Haynes.", es:"Este proyecto lo mantienen el Dr. Javier Martínez Jiménez, el Dr. Michael J. Kelly y Jessica Haynes."},
+    "about.gloss": {en:"Abbreviations: see the Glossary", es:"Abreviaturas: véase el Glosario"},
+    "nav.gloss": {en:"Glossary", es:"Glosario"},
+    "about.repo": {en:"Repository:", es:"Repositorio:"},
+    "about.n": {en:"{n} entries", es:"{n} entradas"},
+    "about.es": {en:"Spanish translations", es:"traducciones al español"},
     "foot.data": {en:'Data: <a href="data.json" class="mono">data.json</a> — {n} entries. Dates, gender and religion fields marked as inferred are editorial guesses derived from the source text and are flagged for review; religion is recorded only where the source states it.',
                   es:'Datos: <a href="data.json" class="mono">data.json</a> — {n} entradas. Las fechas, el género y la religión marcados como inferidos son conjeturas editoriales a partir del texto de la fuente y están señalados para revisión; la religión solo se registra cuando la fuente la indica.'},
     "foot.cite": {en:"Cite a fixed version of this prosopography by its tagged release and commit hash in the repository.",
@@ -301,6 +324,21 @@
   let DATA = [], ES = {}, ESOK = {}, ESPLACES = {};
   const placeLabel = (p) => (L() === 'es' && ESPLACES[p]) || p;
   const shown = new Set();     // entries where the reader chose to see the other language
+  // glossary: reference sigla and contributor initials (glossary.json, optional)
+  let GL = {references:[], contributors:[]}, GKEYS = [];
+  const gkey = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, '');
+  fetch('glossary.json').then(r => r.ok ? r.json() : null).then(g => { if (!g) return; GL = g;
+    GKEYS = g.references.map(x => [gkey(x.abbr), x]).filter(x => x[0]).sort((a, b) => b[0].length - a[0].length); if (typeof render === 'function' && DATA.length) render(); }).catch(() => {});
+  function glossRef(r){
+    const k = gkey(r); let hit = GKEYS.find(([kk]) => k.startsWith(kk));
+    // council form "1 Toledo [..], CCH 4": find a named reference work inside the citation
+    if (!hit) hit = GKEYS.find(([kk, g]) => kk.length >= 3 && new RegExp('(?<![A-Za-z])' + g.abbr.replace(/\.$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z])').test(r));
+    return hit && hit[1];
+  }
+  function authNames(a){
+    const names = String(a).split(/[\s,\/&+;]+/).map(x => GL.contributors.find(c => c.abbr.toLowerCase() === x.toLowerCase())).filter(Boolean).map(c => c.name);
+    return names.length ? ` <span class="auth-name">${esc(names.join(', '))}</span>` : '';
+  }
   const state = { q:'', genders:new Set(), religions:new Set(), place:null, placeFilter:'',
                   yMin:300, yMax:800, undated:true, sort:'name' };
 
@@ -359,6 +397,7 @@
   function renderChrome(){
     $('countBadge').textContent = t('count', {n: DATA.length.toLocaleString(L())});
     $('footData').innerHTML = t('foot.data', {n: DATA.length.toLocaleString(L())});
+    $('aboutN').textContent = '— ' + t('about.n', {n: DATA.length.toLocaleString(L())});
     $('footTr').innerHTML = Object.keys(ES).length ? t('foot.tr') : '';
     chips($('genderChips'), 'gender_guess', state.genders, genderLabel);
     chips($('religionChips'), 'religion_guess', state.religions, religionLabel);
@@ -398,6 +437,12 @@
     });
     I18N.onChange(() => { state.place = null; state.placeFilter = ''; $('placeSearch').value = ''; renderChrome(); render(); });
     render();
+    // ?id=N (used by the map page): open that entry and scroll to it
+    const wantQ = new URLSearchParams(location.search).get('q');
+    if (wantQ) { $('qSearch').value = wantQ; state.q = wantQ.trim().toLowerCase(); render(); }
+    const want = new URLSearchParams(location.search).get('id');
+    const li = want && $('register').querySelector(`.entry[data-id="${CSS.escape(want)}"]`);
+    if (li) { toggle(li.querySelector('.entry-head')); li.scrollIntoView({block:'start'}); li.querySelector('.entry-head').focus({preventScroll:true}); }
   }
 
   // Which text to show for an entry: {desc, oc, note}
@@ -435,7 +480,7 @@
 
   function entryInner(e, open){
     const yr = e.start_year == null ? '' : (e.start_year === e.end_year || e.end_year == null ? e.start_year : `${e.start_year}–${e.end_year}`);
-    const refs = [e.ref1,e.ref2,e.ref3,e.ref4].filter(Boolean).map(r => `<span class="sigla">${esc(r)}</span>`).join('');
+    const refs = [e.ref1,e.ref2,e.ref3,e.ref4].filter(Boolean).map(r => { const g = glossRef(r); return `<span class="sigla"${g ? ` title="${esc(g.abbr + ' = ' + g.title)}"` : ''}>${esc(r)}</span>`; }).join('');
     const ev = (s) => s ? `<span class="evidence" lang="en">“${esc(s)}”</span>` : '';
     const x = texts(e), xl = x.lang ? ` lang="${x.lang}"` : '';
     return `
@@ -453,7 +498,7 @@
           <dt>${t('d.gender')}</dt><dd>${dot(e.gender_confidence)}${esc(genderLabel(e.gender_guess))} ${ev(e.gender_evidence)}</dd>
           <dt>${t('d.religion')}</dt><dd>${dot(e.religion_confidence)}${esc(religionLabel(e.religion_guess))} ${ev(e.religion_evidence)}</dd>
           <dt>${t('d.refs')}</dt><dd>${refs || '—'}</dd>
-          <dt>${t('d.by')}</dt><dd>${e.auth ? `<span class="sigla">${esc(e.auth)}</span>` : '—'}</dd>
+          <dt>${t('d.by')}</dt><dd>${e.auth ? `<span class="sigla">${esc(e.auth)}</span>${authNames(e.auth)}` : '—'}</dd>
           ${e.review_notes ? `<dt>${t(e.needs_review ? 'd.review' : 'd.gaps')}</dt><dd${e.needs_review ? ' class="review"' : ''}>${esc(reviewNote(e.review_notes))}</dd>` : ''}
         </dl>
         <a class="suggest" href="${I18N.link('contribute.html', {id: e.id})}">${t('suggest')}</a>
