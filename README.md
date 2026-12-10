@@ -4,7 +4,7 @@ Persons attested in the sources of early medieval Iberia, c. 400–800.
 
 **Maintainers:** Dr. Javier Martínez Jiménez, Dr. Michael J. Kelly, and Jessica Haynes.
 
-**Contributors:** Fernando C. Ruchesi, Sabrina Orlowski, and Reed Johnston Morgan.
+**Contributors:** Dr. Fernando C. Ruchesi, Dr. Sabrina Orlowski, and Reed Johnston Morgan.
 
 The Visigothic Prosopography is a free, unfunded and fully open-source project. We encourage all of our colleagues to contribute to verifying and expanding this list and to fork from this repo to build projects and publish research from this public archive.
 
