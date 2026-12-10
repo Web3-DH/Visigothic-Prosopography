@@ -1,8 +1,8 @@
 # Changelog
 
-## v1.3 (December 2026)
+## v1.2.1 (December 2026)
 
-A Glossary page, corrections to the data, and a note on the project.
+A Glossary page, corrections to the data, and documentation on the project and its people.
 
 ### Data corrections
 
@@ -80,8 +80,15 @@ A Glossary page, corrections to the data, and a note on the project.
 ### Site
 
 - **Open-source note:** the left column of the Prosopography page says that the Visigothic Prosopography is a free, unfunded and fully open-source project, links to the repository, `data.json`, `translations/es.json` and the Glossary, and names the maintainers: Dr. Javier Martínez Jiménez, Dr. Michael J. Kelly and Jessica Haynes.
-- **README:** names the project's maintainers and contributors directly under the subtitle, and thanks Luis A. García Moreno and Purificación Ubric Rabaneda for the use of their prosopographies' data.
 - **Links:** `index.html?id=<id>` opens that entry, and `index.html?q=<text>` opens the list searched for that text.
+
+### README and glossary
+
+- **README, people:** the maintainers (Dr. Javier Martínez Jiménez, Dr. Michael J. Kelly, and Jessica Haynes) and contributors (Dr. Fernando C. Ruchesi, Dr. Sabrina Orlowski, and Reed Johnston Morgan) are named directly under the subtitle.
+- **README, about the project:** two paragraphs on the project: free, unfunded and open source, with an invitation to contribute and to fork; SHA-256 object hashing, the 30-day account-age spam filter, and copies of the data kept offline and on decentralized distributed ledgers.
+- **README, acknowledgments:** thanks Professors Luis A. García Moreno and Purificación Ubric Rabaneda for the use of the data in their prosopographies (cited as GMPros and PUR), with full references.
+- **Glossary, references:** PUR now gives the full reference to Ubric Rabaneda's “Anexo prosopográfico” (PhD diss., Universidad de Granada, 2003, 559–719) and links to it at hdl.handle.net/10481/4589.
+- **Glossary, contributors:** Luis García Moreno and Begoña Fernández Rojo are no longer listed as contributors. García Moreno remains in the references as the author of GMPros.
 
 ## v1.2 (December 2026)
 
